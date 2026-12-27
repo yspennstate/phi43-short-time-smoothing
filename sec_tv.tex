@@ -1,0 +1,157 @@
+\section{Total variation at short times}\label{sec:tv}
+We prove Theorem~\ref{thm:tv}. \leavevmode\phantomsection\label{nt:sagf}In this section $x$ and $y=x+\sqrt t\,h$ are smooth with $\|x\|_{\mathcal C^{-0.53}}$, $\|y\|_{\mathcal C^{-0.53}}$ and
+$\|h\|_{L^2}$ at most $R_0$. Fourier coefficients are taken in the orthonormal basis, and
+$(P_sg)^\wedge(k)=e^{-r_ks}\hat g(k)$. Let $J_{r,s}$ be the linearised propagator of \eqref{eq:n} from time $r$ to
+time $s$. The estimate of $d_t(h)$ in Theorem~\ref{thm:tv} comes from the linear equation; the point is that the
+interacting equation is close enough to it on a short time.
+
+\subsection*{Linear approximation}
+\leavevmode\phantomsection\label{nt:sagg}Let $M$ be a dyadic number of order $t^{-\eta}$ with $\eta>0$ small, let $\psi=\chi(K/M)$, and suppose $K\le 2M$.
+Proposition~\ref{prop:short} bounds the solution in $\mathcal C^{-0.53}$ up to time $t$, so it can be applied again
+at any time $r\le t$. The heat estimates in its proof, applied to the two source terms of $J$, then give, for $r\le s$,
+\begin{equation}\label{eq:lin}
+\sup_{0\le r\le s\le t}\|J_{r,s}-P_{s-r}\|_{L^2\to L^2}\le t^{0.18}\,\Pi(M+R_0),
+\end{equation}
+where $\Pi$ is a polynomial and $\eta$ is so small that the right side tends to $0$ with $t$. By (N),
+$\mathbb E\|\nabla\psi\|^2_{\mathcal H}=O(M^{-2})$ with a constant that does not depend on $n$ or $t$, and $\mathbb P(\psi\ne1)$ is smaller than any power of $t$. Below,
+at each fixed $t$ the limit superior in $n$ is taken first.
+
+\subsection*{A numerical look at the linear approximation}
+\leavevmode\phantomsection\label{nt:sagh}Figure~\ref{fig:lin} shows the mean of $\|J_{0,t}h-P_th\|_2$ for a Galerkin version of \eqref{eq:n}, with the sharp
+cutoff $|k_i|\le n$ in place of $S_n$, $\lambda=1$ and $m=0$. The initial value is a fixed sample of the invariant law of the
+linear equation, and there are two directions, $h=\sqrt2\cos(2\pi x_1)$ and a fixed rough $h$; the sample and the
+rough direction have coefficients only for $|k_i|\le\min(n,8)$, the rough direction being normalised for
+$|k_i|\le8$ before this truncation. The averages are over eight noises, four for
+$n=16$, and every standard error is below a quarter of the mean. From $t=10^{-3}$ to $t=10^{-2}$ the average slopes
+of the six curves in the logarithmic plot lie between $0.42$ and $0.50$; at shorter times the slopes are larger and decrease as $n$ grows.
+This suggests that the exponent $0.18$ in \eqref{eq:lin} is far from the best one. The computation illustrates the
+estimate and plays no part in the proof.
+
+\begin{figure}[ht]
+\centering
+\input{fig_lin}
+\caption{Mean distance between the derivative of the Galerkin flow in its initial value and the heat flow, against
+time, for three cutoffs.}\label{fig:lin}
+\end{figure}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:tv}]
+\leavevmode\phantomsection\label{nt:sagi}Fix $0<\delta<1/2$ and $L_0\ge1$, and call the mode $k$ low if $tr_k\le L_0$. Define $v_s$ by
+\[
+\hat v_s(k)=\sqrt t\,\hat h(k)\,\frac{e^{2r_ks}1_{[\delta t,t]}(s)}{\int_{\delta t}^te^{2r_ku}\,du}
+\quad(k\ \text{low}),\qquad
+\hat v_s(k)=\frac{2\hat h(k)}{\sqrt t}1_{[t/2,t]}(s)\quad(\text{otherwise}).
+\]
+Then $\int_0^tv_s\,ds=\sqrt t\,h$ and $\|v_s\|_{L^2}\le C/\sqrt t$, where $C$ depends on $\delta$, $L_0$ and $R_0$.
+The low modes are pushed late, in the proportion that makes the linear equation pay the least for the shift
+(Figure~\ref{fig:control}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\textwidth,height=0.4\textwidth,xlabel={$s/t$},ylabel={$\hat v_s(k)\,\sqrt t/\hat h(k)$},
+  xmin=0,xmax=1,ymin=0,ymax=4.6,legend pos=north west,legend style={font=\footnotesize},samples=60]
+\addplot[thick,domain=0.1:1] {4*exp(4*x)/(exp(4)-exp(0.4))};
+\addlegendentry{$tr_k=2$}
+\addplot[thick,dashed,domain=0.1:1] {1*exp(x)/(exp(1)-exp(0.1))};
+\addlegendentry{$tr_k=1/2$}
+\addplot[thick,dotted,domain=0.5:1] {2};
+\addlegendentry{modes that are not low}
+\end{axis}
+\end{tikzpicture}
+\caption{The shift of the noise in time, mode by mode, for $\delta=0.1$. Each curve integrates to one over
+$s/t$.}\label{fig:control}
+\end{figure}
+
+\leavevmode\phantomsection\label{nt:sagj}Let $u_s=S_n^{-1}J_{0,s}v_s$, projected radially on the ball of radius $Ct^{-1/2}(1+n^{-3/4}t^{-0.40})$ as in
+Section~\ref{sec:lip}; the projection does nothing when $K\le2M$. A shift of the noise by $u$ moves $X_n(t)$ by
+$J_{0,t}\int_0^tv_s\,ds$. Put $w_s=P_sv_s$, which is deterministic. On $\{K\le2M\}$,
+\[
+\|u_s-w_s\|_{L^2}\le Cn^{-0.75}s^{-0.40}\|v_s\|_{L^2}+\|(J_{0,s}-P_s)v_s\|_{L^2},
+\]
+because $S_n^{-1}-1$ has norm at most $Cn^{-0.75}$ from $H^{0.75}$ to $L^2$. With \eqref{eq:lin} and the tail of $K$
+this gives $\mathbb E\|u-w\|^2_{\mathcal H}\to0$.
+
+\leavevmode\phantomsection\label{nt:saha}Let $f$ be a smooth cylinder with $0\le f\le1$ and put $p(a)=\mathbb Ef(X_{x+a\sqrt th}(t))$ for $0\le a\le1$, where
+$X_x$ is the solution of \eqref{eq:n} started from $x$. Integrate by parts as in Section~\ref{sec:lip} with the cutoff
+$\psi$ and the control $u$, and treat $1-\psi$ by the sum over the dyadic shells above $M$, which is $o(1)$ since the
+probability of $\{K>M\}$ is smaller than any power of $t$. The term containing $\nabla\psi$ is $O(M^{-1})$. Hence
+\[
+p'(a)=\mathbb E\Bigl[f(X_{x+a\sqrt th}(t))\int w\,d\xi\Bigr]+e,\qquad \lim_{t\to0}\limsup_{n\to\infty}|e|=0 .
+\]
+\leavevmode\phantomsection\label{nt:sahb}The variable $\int w\,d\xi$ is centred Gaussian with variance $\|w\|^2_{\mathcal H}$. Among all variables with values
+in $[0,1]$ and mean $p$, the covariance with a centred Gaussian is largest for the indicator of a half line. So
+$|p'(a)|\le\|w\|_{\mathcal H}\,\mathsf I(p(a))+|e|$, where $\mathsf I=\varphi\circ\Phi^{-1}$,
+$\mathsf I(0)=\mathsf I(1)=0$ and $\varphi=\Phi'$. Squaring $w_s$ mode by mode and integrating over $s$ gives
+\[
+\|w\|^2_{\mathcal H}=\sum_{k\ \mathrm{low}}\frac{t|\hat h(k)|^2}{\int_{\delta t}^te^{2r_ku}du}+
+\sum_{k\ \mathrm{other}}\frac{4|\hat h(k)|^2}{t}\int_{t/2}^te^{-2r_ks}\,ds
+\le\frac{d_t(h)^2}{1-\delta}+2e^{-L_0}R_0^2,
+\]
+\leavevmode\phantomsection\label{nt:sahc}since $\int_{\delta t}^te^{2ru}du\ge(1-\delta)\int_0^te^{2ru}du$.
+
+\leavevmode\phantomsection\label{nt:sahd}For $0<\varepsilon<1/2$ let $p_\varepsilon=\varepsilon+(1-2\varepsilon)p$. The function $\mathsf I$ is concave, so
+$(1-2\varepsilon)\mathsf I(p)\le\mathsf I(p_\varepsilon)$, and therefore
+\[
+\Bigl|\frac d{da}\Phi^{-1}(p_\varepsilon(a))\Bigr|\le\|w\|_{\mathcal H}+\frac{|e|}{\mathsf I(\varepsilon)}=:\gamma .
+\]
+An interval of length at most $\gamma$ has Gaussian probability at most $2\Phi(\gamma/2)-1$. Hence
+$(1-2\varepsilon)|p(1)-p(0)|\le 2\Phi(\gamma/2)-1$. Let $n\to\infty$ using (C), then $t\to0$, then
+$\varepsilon,\delta\to0$ and $L_0\to\infty$. The bound is uniform in $f$ and in the data, and smooth cylinders with
+values in $[0,1]$ determine the total variation distance.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:tv}]
+\leavevmode\phantomsection\label{nt:sahe}Fix $L_0$, let $q_k=(1-e^{-2tr_k})/(2tr_k)$, and let $\mathsf d$ be the part of $d_t(h)$ carried by the low modes. We may
+assume $\mathsf d>0$. Let $g$ have the low coefficients $\hat g(k)=e^{-tr_k}\hat h(k)/(q_k\mathsf d)$ and no others. Then
+$\sum_kq_k|\hat g(k)|^2=1$, $\langle g,P_th\rangle=\mathsf d$, and $\|g\|_{L^2}$ is bounded in terms of $L_0$. Compare
+\[
+\mathsf U_x=\frac{\langle g,X_x(t)\rangle}{\sqrt t},\qquad
+\mathsf B=\frac1{\sqrt t}\int_0^t\langle S_nP_{t-r}g,d\xi_r\rangle .
+\]
+\leavevmode\phantomsection\label{nt:sahj}The variable $\mathsf B$ is centred Gaussian and its variance tends to $1$ as $n\to\infty$. The derivatives of
+$\mathsf U_x$ and $\mathsf B$ in the noise at time $r\in[0,t]$ are $S_nJ_{r,t}^*g/\sqrt t$, where the star is the adjoint in $L^2$, and
+$S_nP_{t-r}g/\sqrt t$. By \eqref{eq:lin}, on $\{K\le 2M\}$,
+\[
+\|\nabla(\mathsf U_x-\mathsf B)\|_{\mathcal H}\le\|g\|_{L^2}t^{0.18}\Pi(M+R_0),
+\]
+\leavevmode\phantomsection\label{nt:sahi}and integrating the derivative in the initial value over the segment from $x$ to $y$,
+\[
+|\mathsf U_y-\mathsf U_x-\mathsf d|\le\|g\|_{L^2}R_0\,t^{0.18}\Pi(M+R_0).
+\]
+\leavevmode\phantomsection\label{nt:sahg}Put $A=\mathsf U_x-\mathsf B$ and apply the Gaussian Poincar\'e inequality \cite{Nua} to the real and imaginary parts of
+$\psi e^{iuA}$. Its variance tends to $0$ uniformly for $|u|\le1$, and removing $\psi$ does not change this. If $A'$
+is an independent copy of $A$, it follows that $1-\mathbb E\cos(u(A-A'))\to0$, and integration over $u\in[0,1]$ gives
+\[
+\mathbb E\Bigl[1-\frac{\sin(A-A')}{A-A'}\Bigr]\to0 .
+\]
+\leavevmode\phantomsection\label{nt:sahh}The integrand is bounded below on $\{|A-A'|\ge\beta\}$ for every $\beta>0$. So $A-A'\to0$ in probability, and since
+$\mathbb P(|A-\mathsf m|>\beta)\le 2\,\mathbb P(|A-A'|>\beta)$ for a median $\mathsf m$ of $A$, we get $A-\mathsf m\to0$ in probability.
+Consequently
+\[
+\mathsf U_x=\mathsf B+\mathsf m+o(1),\qquad\mathsf U_y=\mathsf B+\mathsf m+\mathsf d+o(1)
+\]
+\leavevmode\phantomsection\label{nt:sahf}in probability. The events $\{\mathsf U-\mathsf m>\mathsf d/2\}$ therefore have probabilities differing by
+$2\Phi(\mathsf d/2)-1+o(1)$ (Figure~\ref{fig:bells}). To pass to the limit in $n$ at fixed $t$, replace the event by a smooth ramp of width $\beta$
+around the threshold. The medians stay bounded, since (C) gives tightness of $\mathsf U_x$ and $\mathsf B$ is tight, so
+we may take a subsequence along which they converge. Then let $n\to\infty$, $t\to0$ and $\beta\to0$. Finally
+\[
+0\le d_t(h)^2-\mathsf d^2\le R_0^2\,\frac{2L_0}{e^{2L_0}-1},
+\]
+and $L_0\to\infty$ gives the lower bound.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.72\textwidth,height=0.36\textwidth,xlabel={value of $\mathsf U-\mathsf m$},
+  xmin=-3.2,xmax=4.2,ymin=0,ymax=0.45,ytick=\empty,samples=80,declare function={g(\z)=0.39894*exp(-\z*\z/2);}]
+\addplot[name path=a,thick,domain=-3.2:4.2] {g(x)};
+\addplot[name path=b,thick,dashed,domain=-3.2:4.2] {g(x-1)};
+\addplot[blue!30] fill between[of=a and b,soft clip={domain=0.5:4.2}];
+\draw[densely dotted] (axis cs:0.5,0) -- (axis cs:0.5,0.45);
+\end{axis}
+\end{tikzpicture}
+\caption{The limit laws of $\mathsf U_x-\mathsf m$ (solid) and $\mathsf U_y-\mathsf m$ (dashed) when $\mathsf d=1$.
+The event to the right of the dotted line separates them by the shaded area, $2\Phi(1/2)-1$.}\label{fig:bells}
+\end{figure}
+\end{proof}
+

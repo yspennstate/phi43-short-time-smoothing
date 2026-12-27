@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+\begin{loglogaxis}[name=a,width=0.5\textwidth,height=0.46\textwidth,xlabel={$t$},title={smooth direction},
+  xmin=8e-5,xmax=0.13,ymin=2e-4,ymax=6e-2,legend pos=north west,legend style={font=\footnotesize}]
+\addplot[mark=o,mark size=1.6pt] coordinates {(0.0001,0.00038136) (0.00021544,0.00080559) (0.00046416,0.0016228) (0.001,0.003072) (0.0021544,0.0051376) (0.0046416,0.0073195) (0.01,0.0096657) (0.021544,0.010591) (0.046416,0.0096332) (0.1,0.0072767)};
+\addlegendentry{$n=4$}
+\addplot[mark=square,mark size=1.6pt] coordinates {(0.0001,0.00058869) (0.00021544,0.0011401) (0.00046416,0.002052) (0.001,0.0034295) (0.0021544,0.0053486) (0.0046416,0.0077786) (0.01,0.0098283) (0.021544,0.011233) (0.046416,0.0096962) (0.1,0.0061266)};
+\addlegendentry{$n=8$}
+\addplot[mark=triangle,mark size=1.6pt] coordinates {(0.0001,0.00073433) (0.00021544,0.0013322) (0.00046416,0.0021913) (0.001,0.0033977) (0.0021544,0.0049218) (0.0046416,0.0069136) (0.01,0.0098026) (0.021544,0.0096487) (0.046416,0.0072667) (0.1,0.0052722)};
+\addlegendentry{$n=16$}
+\addplot[dashed,domain=1e-4:1e-2,samples=2] {0.15*sqrt(x)};
+\addlegendentry{slope $1/2$}
+\end{loglogaxis}
+\begin{loglogaxis}[at={(a.east)},anchor=west,xshift=14mm,name=b,width=0.5\textwidth,height=0.46\textwidth,xlabel={$t$},title={rough direction},
+  xmin=8e-5,xmax=0.13,ymin=2e-4,ymax=6e-2,legend pos=north west,legend style={font=\footnotesize}]
+\addplot[mark=o,mark size=1.6pt] coordinates {(0.0001,0.0002944) (0.00021544,0.00061098) (0.00046416,0.0011991) (0.001,0.0021935) (0.0021544,0.0035778) (0.0046416,0.0049536) (0.01,0.0063652) (0.021544,0.0073955) (0.046416,0.0087148) (0.1,0.012618)};
+\addplot[mark=square,mark size=1.6pt] coordinates {(0.0001,0.00056976) (0.00021544,0.0010601) (0.00046416,0.0017862) (0.001,0.0027346) (0.0021544,0.0039448) (0.0046416,0.0056578) (0.01,0.0072514) (0.021544,0.008194) (0.046416,0.0093017) (0.1,0.014985)};
+\addplot[mark=triangle,mark size=1.6pt] coordinates {(0.0001,0.00071311) (0.00021544,0.0012546) (0.00046416,0.0019482) (0.001,0.0029487) (0.0021544,0.0041605) (0.0046416,0.0057437) (0.01,0.0079314) (0.021544,0.0078251) (0.046416,0.0073313) (0.1,0.0092432)};
+\addplot[dashed,domain=1e-4:1e-2,samples=2] {0.15*sqrt(x)};
+\end{loglogaxis}
+\end{tikzpicture}

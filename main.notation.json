@@ -1,0 +1,482 @@
+{
+  "labels": {
+    "nt:saaa": [
+      "1.1",
+      "1",
+      "section*.1"
+    ],
+    "nt:saab": [
+      "1.1",
+      "1",
+      "section*.2"
+    ],
+    "nt:saac": [
+      "6",
+      "9",
+      "section*.59"
+    ],
+    "nt:saad": [
+      "1.1",
+      "1",
+      "section*.3"
+    ],
+    "nt:saae": [
+      "1.1",
+      "1",
+      "section*.4"
+    ],
+    "nt:saaf": [
+      "1.2",
+      "2",
+      "section*.5"
+    ],
+    "nt:saag": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "nt:saah": [
+      "2",
+      "2",
+      "section*.7"
+    ],
+    "nt:saai": [
+      "1.2",
+      "2",
+      "section*.8"
+    ],
+    "nt:saaj": [
+      "4",
+      "5",
+      "section*.24"
+    ],
+    "nt:saba": [
+      "1.3",
+      "2",
+      "section*.9"
+    ],
+    "nt:sabb": [
+      "1.3",
+      "3",
+      "section*.10"
+    ],
+    "nt:sabc": [
+      "1.3",
+      "3",
+      "section*.11"
+    ],
+    "nt:sabd": [
+      "1.4",
+      "3",
+      "section*.12"
+    ],
+    "nt:sabe": [
+      "1.5",
+      "3",
+      "section*.13"
+    ],
+    "nt:sabf": [
+      "1.5",
+      "4",
+      "section*.14"
+    ],
+    "nt:sabg": [
+      "2",
+      "4",
+      "section*.15"
+    ],
+    "nt:sabh": [
+      "2",
+      "4",
+      "section*.16"
+    ],
+    "nt:sabi": [
+      "2",
+      "4",
+      "section*.17"
+    ],
+    "nt:sabj": [
+      "2",
+      "4",
+      "section*.18"
+    ],
+    "nt:saca": [
+      "2",
+      "4",
+      "section*.19"
+    ],
+    "nt:sacb": [
+      "2",
+      "4",
+      "section*.20"
+    ],
+    "nt:sacc": [
+      "3",
+      "5",
+      "section*.21"
+    ],
+    "nt:sacd": [
+      "3",
+      "5",
+      "section*.23"
+    ],
+    "nt:sace": [
+      "3",
+      "5",
+      "section*.22"
+    ],
+    "nt:sacf": [
+      "4",
+      "5",
+      "section*.25"
+    ],
+    "nt:sacg": [
+      "3",
+      "5",
+      "section*.26"
+    ],
+    "nt:sach": [
+      "3",
+      "5",
+      "section*.27"
+    ],
+    "nt:saci": [
+      "3",
+      "5",
+      "section*.28"
+    ],
+    "nt:sacj": [
+      "3",
+      "5",
+      "section*.30"
+    ],
+    "nt:sada": [
+      "3",
+      "6",
+      "section*.31"
+    ],
+    "nt:sadb": [
+      "3",
+      "6",
+      "section*.32"
+    ],
+    "nt:sadc": [
+      "3",
+      "6",
+      "section*.33"
+    ],
+    "nt:sadd": [
+      "3",
+      "6",
+      "section*.34"
+    ],
+    "nt:sade": [
+      "3",
+      "6",
+      "section*.35"
+    ],
+    "nt:sadf": [
+      "3",
+      "6",
+      "section*.36"
+    ],
+    "nt:sadg": [
+      "3",
+      "6",
+      "section*.37"
+    ],
+    "nt:sadh": [
+      "3",
+      "7",
+      "section*.38"
+    ],
+    "nt:sadi": [
+      "4",
+      "7",
+      "section*.39"
+    ],
+    "nt:sadj": [
+      "5",
+      "7",
+      "section*.40"
+    ],
+    "nt:saea": [
+      "4",
+      "7",
+      "section*.41"
+    ],
+    "nt:saeb": [
+      "4",
+      "7",
+      "section*.42"
+    ],
+    "nt:saec": [
+      "4",
+      "7",
+      "section*.43"
+    ],
+    "nt:saed": [
+      "4",
+      "7",
+      "section*.44"
+    ],
+    "nt:saee": [
+      "4",
+      "7",
+      "section*.45"
+    ],
+    "nt:saef": [
+      "4",
+      "7",
+      "section*.46"
+    ],
+    "nt:saeg": [
+      "4",
+      "8",
+      "section*.47"
+    ],
+    "nt:saeh": [
+      "4",
+      "8",
+      "section*.48"
+    ],
+    "nt:saei": [
+      "4",
+      "8",
+      "section*.49"
+    ],
+    "nt:saej": [
+      "4",
+      "8",
+      "section*.50"
+    ],
+    "nt:safa": [
+      "5",
+      "8",
+      "section*.51"
+    ],
+    "nt:safb": [
+      "6",
+      "8",
+      "section*.52"
+    ],
+    "nt:safc": [
+      "5",
+      "8",
+      "section*.53"
+    ],
+    "nt:safd": [
+      "5",
+      "9",
+      "section*.54"
+    ],
+    "nt:safe": [
+      "5",
+      "9",
+      "section*.55"
+    ],
+    "nt:saff": [
+      "5",
+      "9",
+      "section*.56"
+    ],
+    "nt:safg": [
+      "6",
+      "9",
+      "section*.57"
+    ],
+    "nt:safh": [
+      "6",
+      "9",
+      "section*.58"
+    ],
+    "nt:safi": [
+      "6",
+      "10",
+      "section*.60"
+    ],
+    "nt:safj": [
+      "6",
+      "10",
+      "section*.61"
+    ],
+    "nt:saga": [
+      "6",
+      "10",
+      "section*.62"
+    ],
+    "nt:sagb": [
+      "6",
+      "10",
+      "section*.63"
+    ],
+    "nt:sagc": [
+      "6",
+      "10",
+      "section*.64"
+    ],
+    "nt:sagd": [
+      "6",
+      "10",
+      "section*.65"
+    ],
+    "nt:sage": [
+      "6",
+      "11",
+      "section*.66"
+    ],
+    "nt:sagf": [
+      "7",
+      "11",
+      "section*.67"
+    ],
+    "nt:sagg": [
+      "7",
+      "11",
+      "section*.69"
+    ],
+    "nt:sagh": [
+      "7",
+      "11",
+      "section*.71"
+    ],
+    "nt:sagi": [
+      "7",
+      "11",
+      "section*.72"
+    ],
+    "nt:sagj": [
+      "7",
+      "12",
+      "section*.73"
+    ],
+    "nt:saha": [
+      "7",
+      "12",
+      "section*.74"
+    ],
+    "nt:sahb": [
+      "7",
+      "13",
+      "section*.75"
+    ],
+    "nt:sahc": [
+      "7",
+      "13",
+      "section*.76"
+    ],
+    "nt:sahd": [
+      "7",
+      "13",
+      "section*.77"
+    ],
+    "nt:sahe": [
+      "7",
+      "13",
+      "section*.78"
+    ],
+    "nt:sahf": [
+      "7",
+      "13",
+      "section*.83"
+    ],
+    "nt:sahg": [
+      "7",
+      "13",
+      "section*.81"
+    ],
+    "nt:sahh": [
+      "7",
+      "13",
+      "section*.82"
+    ],
+    "nt:sahi": [
+      "7",
+      "13",
+      "section*.80"
+    ],
+    "nt:sahj": [
+      "7",
+      "13",
+      "section*.79"
+    ],
+    "nt:saia": [
+      "8",
+      "14",
+      "section*.84"
+    ],
+    "nt:saib": [
+      "8",
+      "14",
+      "section*.85"
+    ],
+    "nt:saic": [
+      "9",
+      "15",
+      "section*.86"
+    ],
+    "nt:said": [
+      "9",
+      "15",
+      "section*.87"
+    ],
+    "nt:saie": [
+      "3",
+      "5",
+      "section*.29"
+    ],
+    "sec:eq": [
+      "2",
+      "4",
+      "section.2"
+    ],
+    "sec:forms": [
+      "8",
+      "14",
+      "section.8"
+    ],
+    "sec:id": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:lip": [
+      "6",
+      "9",
+      "section.6"
+    ],
+    "sec:map": [
+      "1.5",
+      "3",
+      "subsection.1.5"
+    ],
+    "sec:noise": [
+      "4",
+      "7",
+      "section.4"
+    ],
+    "sec:open": [
+      "9",
+      "15",
+      "section.9"
+    ],
+    "sec:short": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:tv": [
+      "7",
+      "11",
+      "section.7"
+    ]
+  },
+  "pdf": "f55cae96446e3742e23ffee9cecba3080a39c1a40e9408fcd3a5ed21b3c4d487",
+  "source": "39b9ecf127b2ffde6dc3a6b4b851838819bfbae441e56eab442eda4fed8d7f6b",
+  "version": "1.0"
+}

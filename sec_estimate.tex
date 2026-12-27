@@ -1,0 +1,161 @@
+\section{The equations at a fixed cutoff}\label{sec:eq}
+Put $L=\partial_t+1-\Delta$ and let $\xi$ be a two sided space-time white noise on $\mathbb R\times\mathbb T^3$; negative
+times serve only to define stationary processes. \leavevmode\phantomsection\label{nt:sabg}Let $I$ be the stationary inverse of $L$, and let
+\begin{gather*}
+Z=IS_n\xi,\qquad c=\mathbb EZ^2,\qquad Q=Z^2-c,\\
+W=IQ,\qquad Y=I(Z^3-3cZ),\qquad d=\mathbb E(WQ),
+\end{gather*}
+\leavevmode\phantomsection\label{nt:sabh}where $c=c_n$ and $d=d_n$ are constants. For a real number $m$ the equation at cutoff $n$ is
+\begin{equation}\label{eq:n}
+LX=S_n\xi-X^3+(3c-9d+m)X,\qquad X(0)=x .
+\end{equation}
+\leavevmode\phantomsection\label{nt:sabi}The process $Z$ has positive H\"older regularity in space at fixed $n$, so all products are classical. Let $J$ be the
+derivative of $X$ in the initial value, applied to $h$, and put $F=X-Z$ and $b=F+Y$. Expanding the cubes gives
+\begin{equation}\label{eq:bJ}
+\begin{aligned}
+Lb&=-3FQ-3ZF^2-F^3-9dX+mX,\\
+LJ&=-3JQ-6ZFJ-3F^2J-9dJ+mJ .
+\end{aligned}
+\end{equation}
+\leavevmode\phantomsection\label{nt:sabj}Let $f\prec g$ be the paraproduct in which $f$ carries the low frequencies and $f\circ g$ the resonant product, both
+for a fixed smooth Littlewood--Paley partition \cite{GIP}, and set
+\begin{gather*}
+U=W\circ Q-d,\qquad V=Y\circ Q-3dZ,\qquad D=Y\circ Z,\\
+\mathsf C(f)=(f\prec W)\circ Q-f\,(W\circ Q).
+\end{gather*}
+\leavevmode\phantomsection\label{nt:saca}For the pairs $(g,f)=(b,F)$ and $(g,f)=(J,J)$ put $g^\sharp=g+3f\prec W$. Splitting $fQ$ into $f\prec Q$,
+$Q\prec f$ and $f\circ Q$, and writing $f\circ Q$ through $g^\sharp$, turns \eqref{eq:bJ} into
+\begin{equation}\label{eq:sharp}
+Lg=-3f\prec Q+R_g,
+\end{equation}
+\leavevmode\phantomsection\label{nt:sacb}where
+\begin{align*}
+R_b&=-3Q\prec F-3b^\sharp\circ Q+9\mathsf C(F)+9FU+3V-3ZF^2-F^3+mX,\\
+R_J&=-3Q\prec J-3J^\sharp\circ Q+9\mathsf C(J)+9JU-6ZFJ-3F^2J+mJ .
+\end{align*}
+The terms with the large constant $d$ cancel: in the first line they are $9dF+9dZ-9dX$, and in the second
+$9dJ-9dJ$.
+
+\section{The short-time estimate}\label{sec:short}
+\leavevmode\phantomsection\label{nt:sacc}Write $B^s_p=B^s_{p,\infty}(\mathbb T^3)$. \leavevmode\phantomsection\label{nt:sace}Let $K$ be one plus the sum of the suprema over $s\in[0,1]$ of the norms
+\[
+\|Z\|_{\mathcal C^{-0.51}},\ \|Q\|_{\mathcal C^{-1.01}},\ \|W\|_{\mathcal C^{0.99}},\ \|Y\|_{\mathcal C^{0.49}},\
+\|D\|_{\mathcal C^{-0.01}},\ \|U\|_{\mathcal C^{-0.01}},\ \|V\|_{\mathcal C^{-0.51}},
+\]
+\leavevmode\phantomsection\label{nt:sacd}and of the H\"older seminorm of order $0.10$ of $Y$ as a function of time with values in $L^\infty$.
+Figure~\ref{fig:scale} places these exponents next to those of the unknowns.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=5.4cm,y=1cm,every node/.style={font=\footnotesize}]
+\draw[->] (-1.18,0) -- (1.22,0) node[right] {$s$};
+\foreach \s/\l in {-1/{-1},-0.5/{-\tfrac12},0/0,0.5/{\tfrac12},1/1} {\draw (\s,-0.07) -- (\s,0.07); \node[below=8mm] at (\s,0) {$\l$};}
+\foreach \s/\name in {-1.01/{$Q$},-0.51/{$Z,V$},-0.01/{$D,U$},0.49/{$Y$},0.99/{$W$}}
+  {\fill (\s,0) circle (1.6pt); \node[above=2mm] at (\s,0) {\name};}
+\foreach \s/\name in {-0.53/{$x$},0/{$h$},0.80/{$J(s)$},1.06/{$J^\sharp(s)$}}
+  {\draw[fill=white] (\s,0) circle (1.6pt); \node[below=2mm] at (\s,0) {\name};}
+\end{tikzpicture}
+\caption{Regularity exponents used in Proposition~\ref{prop:short}. Above the line: the Gaussian terms that make up
+$K$. Below the line: the initial values $x\in\mathcal C^{s}$ and $h\in L^2$, and, for $s>0$, the derivative $J$ and
+its corrected form $J^\sharp$ in $B^{s}_2$.}\label{fig:scale}
+\end{figure}
+
+\begin{proposition}\label{prop:short}
+\leavevmode\phantomsection\label{nt:saaj}There are $C,c_1,q>0$, independent of $n$, such that with $R=1+K+\|x\|_{\mathcal C^{-0.53}}$ and
+$\tau=\min(1,c_1R^{-q})$,
+\[
+\sup_{0<s\le\tau}\bigl(\|J(s)\|_{L^2}+s^{0.40}\|J(s)\|_{B^{0.80}_2}\bigr)\le C\|h\|_{L^2}
+\]
+\leavevmode\phantomsection\label{nt:sacf}for all $x\in\mathcal C^{0.2}$ and $h\in L^2$, and $\sup_{s\le\tau}\|X(s)\|_{\mathcal C^{-0.53}}\le CR$.
+\end{proposition}
+
+The idea is that for a short time, whose length depends on the data only through $R$, the solution and its derivative
+are small perturbations of the heat flow. The one term in \eqref{eq:bJ} that is too rough for this is $-3f\prec Q$,
+and passing to $g^\sharp=g+3f\prec W$ removes its worst part. Every other term can be integrated against the heat
+semigroup with a positive power of the time to spare.
+
+\begin{proof}[Proof of Proposition~\ref{prop:short}]
+\leavevmode\phantomsection\label{nt:sacg}For $g=b$ take $p=\infty$ and $a=0.27$, and for $g=J$ take $p=2$ and $a=0$. Let $N_T(g)$ be the sum of the suprema,
+over $0<r<s\le T$, of
+\begin{gather*}
+s^a\|g(s)\|_{L^p},\qquad s^{a+0.40}\|g(s)\|_{B^{0.80}_p},\qquad s^{a+0.54}\|g^\sharp(s)\|_{B^{1.06}_p},\\
+r^{a+0.10}\,\|g(s)-g(r)\|_{L^p}\,(s-r)^{-0.10},
+\end{gather*}
+\leavevmode\phantomsection\label{nt:sach}and put $A_T=N_T(b)$ and $B_T=N_T(J)$. Interpolating between the first two norms,
+\begin{equation}\label{eq:interp}
+\|g(s)\|_{B^{0.54}_p}\le Cs^{-a-0.27}N_T(g),\qquad \|g(s)\|_{B^{0.20}_p}\le Cs^{-a-0.10}N_T(g).
+\end{equation}
+\leavevmode\phantomsection\label{nt:saci}Here and below $P$ is a polynomial with positive coefficients, which may change from line to line.
+
+\phantomsection\label{nt:saie}\emph{The remainders.} For $s\le T\le1$,
+\begin{equation}\label{eq:rem}
+\|R_b(s)\|_{\mathcal C^{-0.52}}\le P(R+A_T)\,s^{-0.83},\qquad
+\|R_J(s)\|_{B^{-0.52}_2}\le P(R+A_T)\,B_T\,s^{-0.56}.
+\end{equation}
+\leavevmode\phantomsection\label{nt:sacj}We use the paraproduct, resonance and commutator estimates of \cite[Appendix~A]{MW}; in a product containing $J$ only
+that factor is measured in $L^2$. In $Q\prec F$ and $Q\prec J$ the factor $F=b-Y$ or $J$ is taken with regularity
+$0.54$ for $b$ and $J$ and $0.49$ for $Y$, which gives regularity $-0.47$ and $-0.52$. The resonance
+$g^\sharp\circ Q$ is defined because $1.06-1.01>0$, and it costs $s^{-a-0.54}$. The commutator $\mathsf C$ applies
+with regularity $0.49$ or $0.54$ for the first factor, since $0.99-1.01<0<0.49+0.99-1.01$. The products with $U$,
+the term $V$ and the terms in $m$ are of lower order.
+
+\leavevmode\phantomsection\label{nt:sada}In $ZF^2=Zb^2-2(ZY)b+ZY^2$, the product $ZY=Z\prec Y+Y\prec Z+D$ lies in $\mathcal C^{-0.51}$. For $ZY^2$ write
+$Y^2=2Y\prec Y+Y\circ Y$: the resonance $(Y\prec Y)\circ Z$ is $YD$ plus a commutator, since
+$0.49-0.51<0<0.98-0.51$, and $(Y\circ Y)\circ Z$ is defined because $0.98-0.51>0$. The product $(ZY)b$ uses
+$0.54-0.51>0$. For $Zb^2$ use $\|b^2\|_{\mathcal C^{0.54}}\le C\|b\|_{L^\infty}\|b\|_{\mathcal C^{0.54}}$, which costs
+$s^{-0.81}$; the term $F^3$ costs $s^{-0.81}$ in $L^\infty$. In $ZFJ=Z(bJ)-(ZY)J$ the second product costs
+$s^{-0.27}$, and for the first
+\[
+\|bJ\|_{B^{0.54}_2}\le C\bigl(\|b\|_{L^\infty}\|J\|_{B^{0.54}_2}+\|b\|_{\mathcal C^{0.54}}\|J\|_{L^2}\bigr),
+\]
+\leavevmode\phantomsection\label{nt:sadb}where both terms cost at most $s^{-0.54}$, as does $F^2J$ in $L^2$. This proves \eqref{eq:rem}.
+
+\phantomsection\label{nt:sadc}\emph{The heat estimates.} Let $P_s=e^{s(\Delta-1)}$. If $\|G(s)\|_{B^{-l}_p}\le s^{-w}$ with $w<1$, and
+$0<l+u<2$, then
+\begin{equation}\label{eq:heat}
+\Bigl\|\int_0^sP_{s-r}G(r)\,dr\Bigr\|_{B^u_p}\le Cs^{1-w-(l+u)/2},
+\end{equation}
+\leavevmode\phantomsection\label{nt:sadd}and the same bound holds in $L^p$ with $u=0$ when $l>0$. The source $f\prec Q$ has $l=1.01$ and $w=a$, and the source
+$R_g$ has $l=0.52$ and $w=a+0.56$. After multiplication by the weights in $N_T(g)$, \eqref{eq:heat} gives the factor
+$T^{0.495}$ for $f\prec Q$ and $T^{0.18}$ for $R_g$ in the first two norms, and $T^{0.19}$ for $R_g$ in the third.
+The terms $P_sg(0)$ are bounded in all three, because $b(0)=x-Z(0)+Y(0)\in\mathcal C^{-0.53}$ and $J(0)=h\in L^2$,
+and because $0.53/2\le 0.27$, $(0.80+0.53)/2\le 0.27+0.40$ and $(1.06+0.53)/2\le 0.27+0.54$.
+
+\leavevmode\phantomsection\label{nt:sade}The fourth quantity is then controlled by the first two. Let $M_T(g)$ be the sum of the suprema of the first two
+quantities, which by what has just been said is at most $C_0R+T^{0.18}P(R+A_T)$ for $g=b$ and at most
+$C_0\|h\|_{L^2}+T^{0.18}P(R+A_T)B_T$ for $g=J$. If $s-r\ge r$, the fourth quantity is at most $2M_T(g)$. If
+$s-r<r$, write $g(s)-g(r)=(P_{s-r}-1)g(r)$ plus the integral from $r$ to $s$. The first term is at most
+$C(s-r)^{0.10}\|g(r)\|_{B^{0.20}_p}$, and interpolating between the first two norms gives
+$\|g(r)\|_{B^{0.20}_p}\le Cr^{-a-0.10}M_T(g)$. A source as above contributes to the
+integral at most $C(s-r)^{1-l/2}r^{-w}$, which gives positive powers of $T$.
+
+\emph{The third norm.} It remains to treat the part of $g^\sharp$ coming from the source $-3f\prec Q$, which is three
+times $f(s)\prec W(s)-\int_0^sP_{s-r}\bigl(f(r)\prec Q(r)\bigr)dr$. Since $W(s)=P_sW(0)+\int_0^sP_{s-r}Q(r)\,dr$,
+this equals
+\begin{multline*}
+f(s)\prec P_sW(0)+\int_0^s\bigl(f(s)-f(r)\bigr)\prec P_{s-r}Q(r)\,dr\\
++\int_0^s\Bigl(f(r)\prec P_{s-r}Q(r)-P_{s-r}\bigl(f(r)\prec Q(r)\bigr)\Bigr)dr .
+\end{multline*}
+\leavevmode\phantomsection\label{nt:sadf}In $B^{1.06}_p$ the first term costs $s^{-a-0.035}$. In the second integral the integrand is at most
+$C\|f(s)-f(r)\|_{L^p}(s-r)^{-1.035}K$. In the third, the commutator of $P_{s-r}$ with the paraproduct gains the
+regularity of the low factor, and the integrand is at most $C\|f(r)\|_{B^{0.20}_p}(s-r)^{-0.935}K$. By
+\eqref{eq:interp} and the time seminorm of $Y$, both integrals are at most
+\[
+CK\bigl(K+N_T(g)\bigr)\int_0^sr^{-a-0.10}(s-r)^{-0.935}\,dr\le C'K\bigl(K+N_T(g)\bigr)s^{-a-0.035},
+\]
+\leavevmode\phantomsection\label{nt:sadg}where the term $K$ in the bracket is present only for $f=F$. The weight $s^{a+0.54}$ leaves $T^{0.505}$.
+
+\emph{Conclusion.} Collecting these bounds, for $T\le1$,
+\[
+A_T\le C_0R+T^{0.18}P(R+A_T),\qquad B_T\le C_0\|h\|_{L^2}+T^{0.18}P(R+A_T)\,B_T .
+\]
+At fixed $n$ and for data of this regularity, $A_T$ is continuous in $T$ and tends to a limit at most $C_0R$ as $T\downarrow0$.
+Choose $c_1$ small and $q$ large. Then $A_T=2C_0R$ is impossible for $T\le\tau$, so $A_T\le2C_0R$ there, and the
+second inequality gives $B_T\le2C_0\|h\|_{L^2}$.
+
+\leavevmode\phantomsection\label{nt:sadh}For the last bound, $X=Z-Y+b$, and $Z$, $Y$ are controlled by $K$. In the formula for $b(s)$ the term $P_sb(0)$ is
+bounded in $\mathcal C^{-0.53}$. By \eqref{eq:heat}, the source $-3F\prec Q$ contributes at most $P(R)\,s^{0.49}$
+there. Since $P_s$ is bounded on every Besov space, \eqref{eq:rem} shows that $R_b$ contributes at most
+$P(R)\,s^{0.17}$ in $\mathcal C^{-0.52}$, hence in $\mathcal C^{-0.53}$. Both are at most $CR$ for $s\le\tau$ when $q$
+is large.
+\end{proof}

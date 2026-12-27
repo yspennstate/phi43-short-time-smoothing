@@ -1,0 +1,130 @@
+\section{The Gaussian terms}\label{sec:noise}
+\leavevmode\phantomsection\label{nt:sadi}The torus has side $1$, $r_k=1+4\pi^2|k|^2$ and $\langle k\rangle=(1+|k|^2)^{1/2}$. The Fourier mode $Z_k$ of $Z$ is
+stationary with $\mathbb E\,Z_k(t)\overline{Z_k(t-u)}=C_ke^{-r_k|u|}$, where $C_k=S_n(k)^2/(2r_k)$. All bounds
+below use only $C_k\le C\langle k\rangle^{-2}$, so they are uniform in $n$.
+
+\begin{lemma}\label{lem:noise}
+\leavevmode\phantomsection\label{nt:sadj}The seven processes $Z,Q,W,Y,D,U,V$ converge in $L^p$ of the probability space, for every $p<\infty$, in the norms
+which define $K$, and $\mathbb EK^p+\mathbb E\|\nabla K\|^p_{\mathcal H}\le C_p$ uniformly in $n$.
+\end{lemma}
+
+The proof bounds the variance of one Fourier mode of each process. The only divergences left after the subtraction
+of $c$ and $d$ come from pairings between the two factors of a resonant product, and the one which needs care is the
+pairing of two of the three legs of $Y$ with the two legs of $Q$.
+
+\begin{proof}
+\phantomsection\label{nt:saea}\emph{Variances.} Let $\Lambda=\langle k\rangle$. The variance of the mode $k$ of $Z,Q,W,Y,D,U,V$ is at most
+\[
+C\Lambda^{-2},\ C\Lambda^{-1},\ C\Lambda^{-5},\ C\Lambda^{-4},\ C\Lambda^{-3},\ C\Lambda^{-3},\ C\Lambda^{-2},
+\]
+\leavevmode\phantomsection\label{nt:saeb}up to powers of $\log(2+\Lambda)$. The first is clear and the second is $2(C*C)(k)\le C/\Lambda$. For $W$ and $Y$, with $i=2$
+and $i=3$ legs, the variance is
+\[
+i!\sum_{p_1+\dots+p_i=k}\frac{C_{p_1}\cdots C_{p_i}}{r_k\,(r_k+r_{p_1}+\dots+r_{p_i})},
+\]
+\leavevmode\phantomsection\label{nt:saec}and splitting by the size of the largest $|p_j|$ gives $\Lambda^{-5}$ and $\Lambda^{-4}$.
+
+\leavevmode\phantomsection\label{nt:saed}For $D$, $U$ and $V$ let $M\ge c\Lambda$ be the dyadic size of the two comparable frequencies in the resonance. We estimate
+each $M$ separately and add the square roots. In each Wiener chaos the norm of the symmetrised kernel is at most a
+constant times the norm of the unsymmetrised one.
+
+\leavevmode\phantomsection\label{nt:saee}With no pairing between the two factors there are $O(M^3)$ choices for the second frequency, and the variances of
+the two factors multiply. This gives $M^3$ times $M^{-4}M^{-2}$, $M^{-5}M^{-1}$ and $M^{-4}M^{-1}$ for $D$, $U$ and
+$V$.
+
+With one pairing consider first $D$. Integration in the time lag and summation over the paired frequency give a
+coefficient at most $CM^{-2}\sum_{|p|\le CM}C_p\le C/M$, and the two remaining legs add to $k$. So the variance is at
+most $CM^{-2}\Lambda^{-1}$. For $U$ and $V$ let $u$ be the frequency of the unpaired leg of $Q$. The coefficient is at most
+\[
+CM^{-2}\sum_{|p+u|\le CM}C_p\le CM^{-1}(1+|u|/M)^{-2}.
+\]
+\leavevmode\phantomsection\label{nt:saef}This gives $CM^{-2}\Lambda^{-1}$ for $U$, and for $V$
+\[
+CM^{-2}\sum_u(1+|u|/M)^{-4}C_u\,(C*C)(k-u)\le CM^{-2}\log(2M).
+\]
+Summing over $M$ gives the stated bounds for the terms with at most one pairing.
+
+\leavevmode\phantomsection\label{nt:saeg}With two pairings, the term in $U$ is the constant $\mathbb E(W\circ Q)$. Two equal frequencies are always resonant,
+so this is $d$, which has been subtracted. In $V$ there are six ways to pair, and after subtraction of $3dZ_k$ what
+remains is $6$ times
+\[
+\sum_{p,l}C_pC_l\int_0^\infty e^{-(r_p+r_l)s}\Bigl[\rho(P,k-P)\,e^{-r_{k-P}s}Z_k(t-s)-e^{-r_Ps}Z_k(t)\Bigr]ds,
+\]
+\leavevmode\phantomsection\label{nt:saeh}where $P=p+l$ and $\rho(a,b)$ is the Fourier multiplier of the resonant product. Let $M$ now be the larger of
+$\langle p\rangle$ and $\langle l\rangle$. The sum of $C_pC_l$ over such pairs is $O(M^2)$ and the lag integral is
+$O(M^{-2})$, so each $M\le C\Lambda$ contributes $O(\Lambda^{-1})$ in $L^2$. For $M\ge C\Lambda$ we make three replacements. First,
+$\|Z_k(t-s)-Z_k(t)\|_{L^2}\le Cs^{1/2}$, so replacing $Z_k(t-s)$ by $Z_k(t)$ costs $O(M^{-1})$. Second,
+$|r_{k-P}-r_P|\le C\Lambda M$, so replacing $r_{k-P}$ by $r_P$ also costs $O(M^{-1})$. Third, $\rho(P,k-P)=1$ unless
+$|P|\le C\Lambda$, and the pairs with $|P|\le C\Lambda$ have $\sum C_pC_l\le C\Lambda^3/M$, so replacing $\rho$ by $1$ costs
+$O(\Lambda^2M^{-3})$. After the three replacements the bracket vanishes. Hence the sum over all $M$ is
+$O(\Lambda^{-1}\log(2+\Lambda))$ in $L^2$.
+
+\phantomsection\label{nt:saei}\emph{Time increments.} For $0<v\le1$ and small $\theta>0$, the variance of the increment over a time $v$ obeys the
+same bounds multiplied by $v^\theta \Lambda^{2\theta}$. This follows by telescoping over the legs, the loss
+$M^{2\theta}$ being absorbed by the sums over $M$. In the last display one interpolates the bound for $M\ge C\Lambda$ with
+the crude bound for the increment. For $Y$ one may take $\theta=0.24$.
+
+\emph{Norms.} Different Fourier modes are uncorrelated, and all seven processes lie in Wiener chaos of order at most
+five. So Gaussian hypercontractivity \cite{Nel} bounds the $p$th moment of a Littlewood--Paley block at a point by the $p/2$th
+power of its variance, and Bernstein's inequality passes to the supremum at a loss of $2^{3j/p}$. With $p$ large and
+Kolmogorov's criterion in time this gives all the norms in $K$, each with room to spare. The kernels depend on $n$
+only through $S_n\to1$ and are dominated by the bounds above, which gives the convergence.
+
+\phantomsection\label{nt:saej}\emph{The derivative.} Write $K-1=\sup_iL_i$, where $(L_i)$ is a countable family, stable under change of sign, of
+polynomials of degree at most five in the noise. Let $\xi'$ be an independent copy of $\xi$. The function
+$a\mapsto L_i(\xi\cos a+\xi'\sin a)$ is a trigonometric polynomial of degree at most five, so its derivative at $0$,
+which is the derivative $\nabla L_i$ paired with $\xi'$, is bounded by a constant times the sum of $|L_i|$ at eleven
+equally spaced angles. The rotated noises have the law of $\xi$. Given $\xi$, that derivative is a centred Gaussian
+with standard deviation $\|\nabla L_i\|$. Hence, for finitely many $i$,
+$\mathbb E\max_i\|\nabla L_i\|^p\le C_p\,\mathbb EK^p$. The chain rule for a finite maximum and the closedness of
+$\nabla$ finish the proof.
+\end{proof}
+
+\section{Identification of the limit}\label{sec:id}
+\leavevmode\phantomsection\label{nt:safa}Let $\xi_\varepsilon$ be the mollification of $\xi$ by a smooth, even, compactly supported kernel at scale
+$\varepsilon$ in space and $\varepsilon^2$ in time, and let $c_\varepsilon$, $d_\varepsilon$ be defined as $c$, $d$
+with $\xi_\varepsilon$ in place of $S_n\xi$. Consider
+\begin{equation}\label{eq:ref}
+LX=\xi_\varepsilon-X^3+(3c_\varepsilon-9d_\varepsilon+m)X,\qquad X(0)=x .
+\end{equation}
+By \cite[Theorem~1.15]{H} the solutions converge in probability, up to the explosion time of the limit, to the
+renormalised solution, and by the bounds of \cite{MW} the limit does not explode. So they converge in probability in
+$C([0,1];\mathcal C^{-0.53})$. Replacing the heat kernel by the truncated kernel used in \cite{H} changes $c_\varepsilon$ and $d_\varepsilon$ by quantities with
+finite limits, which is a change of the finite constant.
+
+\begin{proposition}\label{prop:id}
+\leavevmode\phantomsection\label{nt:safb}For smooth $x$, the solution $X_n$ of \eqref{eq:n} converges in probability in $C([0,1];\mathcal C^{-0.53})$ to the
+limit of the solutions of \eqref{eq:ref}.
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:safc}First, the seven processes built from $\xi_\varepsilon$ have the same limits as those built from $S_n\xi$. Each
+mollified leg is an average of time translates of a leg, multiplied by a bounded Fourier factor, so the bounds in the
+proof of Lemma~\ref{lem:noise} hold. The only point where more is needed is the double pairing, where the covariance
+of a mollified mode satisfies, for every $N$,
+\[
+|C_{p,\varepsilon}(s)|\le C_N\langle p\rangle^{-2}(1+\varepsilon|p|)^{-N}e^{-c\,r_p(s-C\varepsilon^2)_+} .
+\]
+\leavevmode\phantomsection\label{nt:safd}Hence $\int_0^\infty|C_{p,\varepsilon}C_{l,\varepsilon}|\,s^\beta\,ds\le C\langle p\rangle^{-2}\langle l\rangle^{-2}
+M^{-2-2\beta}$ for $0\le\beta\le1$, with $M$ the larger of $\langle p\rangle$, $\langle l\rangle$, which is what the
+three replacements use. The two approximations have the same kernels in the limit, on the same noise.
+
+\leavevmode\phantomsection\label{nt:safe}Second, take two classical solutions of \eqref{eq:bJ} with their Gaussian terms, initial values and constants, all
+of size at most $R'$, and let $e$ be the sum of the differences of these data. Every term of $f\prec Q$ and of $R_b$
+is multilinear, so the estimates in the proof of Proposition~\ref{prop:short} give, for the norm $N_T$ of the
+difference of the two functions $b$,
+\[
+N_T\le C(R')\,e+T^{0.18}P(R')\,N_T .
+\]
+\leavevmode\phantomsection\label{nt:saff}On a short interval, whose length depends only on $R'$, this gives $N_T\le C'(R')\,e$, and then the difference of the
+two solutions $X$ is at most $C''(R')\,e$ in $\mathcal C^{-0.53}$, by \eqref{eq:heat}.
+
+Third, from every sequence one can extract a subsequence along which both sets of Gaussian terms and the solutions of
+\eqref{eq:ref} converge almost surely. On such a path the solutions of \eqref{eq:ref} are bounded in
+$\mathcal C^{-0.53}$ on $[0,1]$, so one interval length works at every restart, and induction over finitely many
+intervals shows that the difference tends to $0$.
+\end{proof}
+
+The renormalised solution also depends continuously on its initial value in $\mathcal C^{-0.53}$, for a fixed
+realisation of the Gaussian terms; this is part of the solution theory \cite{CC,MW}, and it is the second step of the
+last proof, applied on finitely many intervals. This is the continuity used in Section~\ref{sec:lip}.

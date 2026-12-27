@@ -1,0 +1,111 @@
+\section{The smoothing estimate}\label{sec:lip}
+\leavevmode\phantomsection\label{nt:safg}Write $H=L^2(\mathbb T^3)$ and $\mathcal H=L^2([0,1],H)$. Let $X_n$ solve the equation with the noise $\xi$ replaced
+by $S_n\xi$, where $S_n$ is the Fourier multiplier $(1+|k|^2/n^2)^{-3/8}$, with its renormalisation constants, and let
+$J=J_n$ be the derivative of $X_n(\cdot)$ in the initial value, applied to $h$ with $\|h\|_H=1$. Let $\nabla$ be the
+Malliavin derivative in the noise after time $0$. We use three facts.
+\begin{itemize}
+\item[(C)] (Proposition~\ref{prop:id}) For smooth $x$, $X_n(t)$ converges in probability in $\mathcal C^{-0.53}$ as
+$n\to\infty$ to the solution of the renormalised equation started from $x$, and that solution depends continuously on
+$x$.
+\item[(N)] (Lemma~\ref{lem:noise}) The quantity $K\ge1$ of Section~\ref{sec:short} satisfies
+$\mathbb E K^p+\mathbb E\|\nabla K\|_{\mathcal H}^p\le C_p$ for all $p<\infty$, uniformly in $n$.
+\item[(T)] \leavevmode\phantomsection\label{nt:safh}There are $\tau,q,C>0$, independent of $n$, such that for $s\le\min(1,\tau(K+\|x\|_{\mathcal C^{-0.53}})^{-q})$,
+\[
+\|J(s)\|_H\le C,\qquad\|J(s)\|_{H^{0.75}}\le C s^{-0.40}.
+\]
+\end{itemize}
+Fact (T) follows from Proposition~\ref{prop:short}, since $B^{0.80}_2$ embeds into $H^{0.75}$ and
+$1+K\le 2K$.
+
+\leavevmode\phantomsection\label{nt:saac}At a fixed cutoff the derivatives are bounded. Let $w$ be the difference of two solutions whose initial values differ
+by $z$ and whose noises differ by a shift $v\in\mathcal H$. It solves a linear equation with forcing $S_nv$, whose
+potential is a constant depending on $n$ minus $X_1^2+X_1X_2+X_2^2\ge0$, where $X_1$ and $X_2$ are the two solutions. By
+Gronwall's lemma, $\|w(s)\|_H\le C_n(\|z\|_H+\|v\|_{\mathcal H})$ for $s\le1$. Hence, for a smooth bounded cylinder
+$f$, the variable $f(X_n(t))$ has a bounded Malliavin derivative and a bounded derivative in the initial value. The
+constant $C_n$ does not enter any bound below.
+
+The idea of the proof is to trade a change of the initial value for a change of the noise. A change of the noise can
+be moved onto the law of the noise by Gaussian integration by parts, which leaves no derivative on $f$. The trade is
+made during a short time on which the derivative $J$ is controlled, and the length of that time depends on the size
+of the noise. So the space of noises is first cut into the dyadic shells of $K$, and each shell gets its own time.
+The high shells cost a lot but are very unlikely.
+
+\leavevmode\phantomsection\label{nt:safi}The control has to produce $J$ after the regularised noise, so it contains $S_n^{-1}J$. This operator is not bounded
+uniformly in $n$, but since $(1+a^2)^{3/8}\le1+a^{3/4}$,
+\begin{equation}\label{eq:inverse}
+\|S_n^{-1}g\|_H\le\|g\|_H+n^{-3/4}\|g\|_{H^{3/4}},
+\end{equation}
+so that the loss of derivatives carries a negative power of $n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:smooth}]
+\leavevmode\phantomsection\label{nt:safj}Fix $0<t\le1$, smooth $x$ and a smooth bounded cylinder $f$, put $G=f(X_n(t))$ and
+$N=\|x\|_{\mathcal C^{-0.53}}$. Take $\chi$ smooth, nonincreasing, equal to
+$1$ on $[0,1]$ and to $0$ on $[2,\infty)$, and set $\psi_0=\chi(K)$,
+$\psi_j=\chi(2^{-j}K)-\chi(2^{1-j}K)$ for $j\ge1$. These sum to one. Let $A_0=\{K\le2\}$ and
+$A_j=\{2^{j-1}\le K\le 2^{j+1}\}$. Write $1_A$ for the indicator of an event $A$. Then $\psi_j$ and $\nabla\psi_j$
+vanish off $A_j$ and $\|\nabla\psi_j\|_{\mathcal H}\le C2^{-j}1_{A_j}\|\nabla K\|_{\mathcal H}$.
+
+\leavevmode\phantomsection\label{nt:saga}Put $\sigma_j=\min\bigl(t,\tau(1+2^{j+1}+N)^{-q}\bigr)$. It is deterministic. Let
+$u_j(s)=(2/\sigma_j)S_n^{-1}J(s)$ for $s\in[\sigma_j/2,\sigma_j]$ and $u_j(s)=0$ otherwise, with the value projected
+radially onto the ball of $H$ of radius $C_2\sigma_j^{-1}(1+n^{-3/4}\sigma_j^{-0.40})$. By \eqref{eq:inverse} and
+\textup{(T)}, for a suitable $C_2$ the projection does nothing on $A_j$. Its effect is that
+\begin{equation}\label{eq:control}
+\|u_j\|_{\mathcal H}\le C\sigma_j^{-1/2}\bigl(1+n^{-3/4}\sigma_j^{-0.40}\bigr)
+\end{equation}
+always. The process $u_j$ is adapted: it uses the initial value, $j$,
+$n$ and the solution up to time $s$. The event $A_j$, which may depend on later noise, does not enter it. Figure
+\ref{fig:shells} shows where the controls act.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=10cm,y=0.85cm,every node/.style={font=\footnotesize}]
+\foreach \row/\len/\name in {2/1/{low levels, $\sigma_j=t$},1/0.46/{a higher level},0/0.16/{a still higher level}} {
+  \draw (0,\row) -- (1,\row);
+  \fill[blue!35] (\len/2,\row-0.17) rectangle (\len,\row+0.17);
+  \draw (\len,\row-0.25) -- (\len,\row+0.25);
+  \node[above=1.5mm] at (\len,\row) {$\sigma_j$};
+  \node[anchor=east] at (-0.03,\row) {\name};
+}
+\draw (0,-0.4) -- (0,2.4);
+\draw[->] (0,-0.7) -- (1.06,-0.7) node[right] {$s$};
+\node[below] at (0,-0.7) {$0$};
+\node[below] at (1,-0.7) {$t$};
+\end{tikzpicture}
+\caption{The control $u_j$ acts only on the shaded interval $[\sigma_j/2,\sigma_j]$. The larger the noise, the
+shorter the time on which $J$ is controlled, and the larger the control has to be.}\label{fig:shells}
+\end{figure}
+
+\leavevmode\phantomsection\label{nt:sagb}The derivative of $X_n$ under a shift of the noise by $u_j$ solves the linearised equation with zero initial value
+and forcing $S_nu_j$. On $A_j$, uniqueness shows that it equals $J(s)\int_0^s(2/\sigma_j)1_{[\sigma_j/2,\sigma_j]}$,
+and therefore $J(t)$ at time $t$. Hence
+$\psi_j\,\partial_hG=\psi_j\langle\nabla G,u_j\rangle_{\mathcal H}$. Gaussian integration by parts \cite{Nua}, applied
+to $G\psi_j$ and the adapted $u_j$, gives
+\[
+\mathbb E[\psi_j\partial_hG]=\mathbb E\Bigl[G\psi_j\int u_j\,d\xi\Bigr]
+-\mathbb E\bigl[G\,\langle\nabla\psi_j,u_j\rangle_{\mathcal H}\bigr].
+\]
+\leavevmode\phantomsection\label{nt:sagc}By \textup{(N)}, \eqref{eq:control}, the It\^o isometry and Cauchy--Schwarz the right side is at most
+$C\|f\|_\infty\sigma_j^{-1/2}(1+n^{-3/4}\sigma_j^{-0.40})\,\mathbb P(A_j)^{1/2}$.
+
+\leavevmode\phantomsection\label{nt:sagd}It remains to sum over $j$. The probability $\mathbb P(A_j)$ decays faster than any power of $2^{-j}$, and for
+$a>0$ one has $\sigma_j^{-a}\le t^{-a}+C_a2^{jqa}(1+N)^{qa}$. Therefore
+\[
+|\partial_h\,\mathbb E f(X_n(t))|\le C\|f\|_\infty\Bigl(t^{-1/2}+(1+N)^{q/2}
++n^{-3/4}\bigl(t^{-0.9}+(1+N)^{0.9q}\bigr)\Bigr),
+\]
+with $C$ independent of $n$, $t$ and $x$. Integrate along the segment from $x$ to a smooth $y$ and let
+$n\to\infty$ using \textup{(C)}. With $\kappa=q/2$ this gives
+\begin{equation}\label{eq:cyl}
+|T_tf(y)-T_tf(x)|\le C\|f\|_\infty\|y-x\|_H
+\Bigl(t^{-1/2}+\bigl(1+\|x\|_{\mathcal C^{-0.53}}+\|y\|_{\mathcal C^{-0.53}}\bigr)^{\kappa}\Bigr)
+\end{equation}
+for all smooth $x$ and $y$.
+
+\leavevmode\phantomsection\label{nt:sage}Now let $x,y\in\mathcal C^{-0.52}$ with $y-x\in H$, and let $x_\varepsilon$, $y_\varepsilon$ be their convolutions
+with a nonnegative mollifier. Then $x_\varepsilon\to x$ and $y_\varepsilon\to y$ in $\mathcal C^{-0.53}$,
+$\|y_\varepsilon-x_\varepsilon\|_H\le\|y-x\|_H$, and the norms of $x_\varepsilon$ and $y_\varepsilon$ are bounded by
+those of $x$ and $y$. By the continuity in \textup{(C)}, \eqref{eq:cyl} passes to the limit and holds for $x$ and
+$y$. Finally, the smooth cylinders with values in $[0,1]$ are dense enough to determine the total variation distance
+of two probability measures on the state space, because the Fourier coefficients generate its Borel sets. Taking the
+supremum over such $f$ gives \eqref{eq:lip}.
+\end{proof}

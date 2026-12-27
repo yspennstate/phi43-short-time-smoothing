@@ -1,0 +1,46 @@
+\section{Equality of the two Dirichlet forms}\label{sec:forms}
+We are now in the setting of \cite{ZZ}: the torus has period $2$, $\mu$ is the $\Phi^4_3$ measure on it and $H$ is
+$L^2$ of this torus. If $X_1$ solves \eqref{eq:phi} on the torus of period $2$ with coupling $\lambda$, then
+$X(t,x)=2^{1/2}X_1(4t,2x)$ solves it on the torus of period $1$ with coupling $2\lambda$ and another real
+constant, and this change of variables halves $L^2$ distances. So Theorem~\ref{thm:smooth} holds on the torus of period $2$ as well, with
+other constants: for $0<t\le1$, every smooth bounded cylinder $f$ and all smooth $x,y$,
+\begin{equation}\label{eq:lip2}
+|T_tf(y)-T_tf(x)|\le C_t\|f\|_\infty\|y-x\|_H\,(1+\|x\|_{\mathcal C^{-0.53}}+\|y\|_{\mathcal C^{-0.53}})^{\kappa},
+\end{equation}
+\leavevmode\phantomsection\label{nt:saia}where $C_t$ is of order $t^{-1/2}$. Figure~\ref{fig:chain} shows the order of the argument.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,font=\footnotesize,inner sep=4pt},
+  >=stealth,node distance=8mm]
+\node (a) {cylinders $g_N$\\bounded in the form norm};
+\node[right=18mm of a] (b) {$T_tf\in D(\mathcal E_0)$\\for cylinders $f$};
+\node[below=of b] (c) {$T_tu\in D(\mathcal E_0)$\\for all $u\in L^2(\mu)$};
+\node[left=18mm of c] (d) {$u\in D(\mathcal E_0)$\\for all $u\in D(\mathcal E)$};
+\draw[->] (a) -- node[draw=none,above] {$g_N\to T_tf$} (b);
+\draw[->] (b) -- node[draw=none,right] {density} (c);
+\draw[->] (c) -- node[draw=none,above] {$t\downarrow0$} (d);
+\end{tikzpicture}
+\caption{The proof of Theorem~\ref{thm:forms}. The smoothing estimate is used in the first step only.}\label{fig:chain}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:forms}]
+\leavevmode\phantomsection\label{nt:saib}The domain of $\mathcal E_0$ is a closed subspace of $D(\mathcal E)$ for the norm $(\mathcal E(u,u)+\|u\|_{L^2(\mu)}^2)^{1/2}$. Fix
+$0<t\le1$ and a cylinder $f$. Let $L_N$ be a smooth Fourier cutoff at frequency $N$. The $L_N$ are contractions on
+$H$, bounded on $\mathcal C^{-0.53}$ uniformly in $N$, and $L_Nx\to x$ in $\mathcal C^{-0.53}$ for
+$x\in\mathcal C^{-0.52}$, a set of full $\mu$ measure. Let $F_N$ be the convolution of $T_tf$, on the finite
+dimensional range of $L_N$, with a smooth probability density supported where the $H$ and $\mathcal C^{-0.53}$ norms
+are at most $1/N$, and put $g_N=F_N\circ L_N$. Then $g_N$ is a smooth bounded cylinder. By the continuity of
+$T_tf$ on $\mathcal C^{-0.53}$ \cite{ZZ}, $g_N\to T_tf$ in $L^2(\mu)$. By \eqref{eq:lip2},
+\[
+\|Dg_N(x)\|_H\le C'_t\|f\|_\infty(1+\|x\|_{\mathcal C^{-0.53}})^{\kappa},
+\]
+with $C'_t$ independent of $N$. The norm $\|x\|_{\mathcal C^{-0.52}}$ has moments of all orders under $\mu$: the estimate of
+Mourrat and Weber \cite[(1.27)]{MW} bounds every moment of $\|X(1)\|_{\mathcal C^{-0.52}}$ uniformly in the initial
+value, and $\mu$ is invariant. So the $g_N$ are bounded in the form norm. A subsequence converges weakly in $D(\mathcal E_0)$, and its limit is $T_tf$. So
+$T_tf\in D(\mathcal E_0)$.
+
+Cylinders are dense in $L^2(\mu)$. By the spectral theorem $T_t$ is bounded from $L^2(\mu)$ to $D(\mathcal E)$, so
+$T_tu\in D(\mathcal E_0)$ for every $u\in L^2(\mu)$. For $u\in D(\mathcal E)$ we have $T_tu\to u$ in the form norm as
+$t\downarrow0$. Hence $u\in D(\mathcal E_0)$.
+\end{proof}

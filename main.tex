@@ -1,0 +1,431 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,longtable,array,booktabs,pgfplots}
+\usetikzlibrary{positioning}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{compat=1.16}
+\usepackage[margin=1.15in,footskip=38pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title[Short-time smoothing for $\Phi^4_3$]{Short-time smoothing for the stochastic quantisation
+of $\Phi^4_3$ on the torus}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
+Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with
+Axia (BRAG Research Partnership).}
+\date{27 December 2026}
+\subjclass[2020]{60H17, 60H07, 81T08, 60J46}
+\keywords{Stochastic quantisation, $\Phi^4_3$ model, total variation distance, strong Feller property, Dirichlet form}
+
+\pagestyle{plain}
+\begin{document}
+\begin{abstract}
+We consider the stochastic quantisation of the $\Phi^4_3$ model on the three dimensional torus. We show that the law
+of the solution at a time $t\le1$ is Lipschitz in total variation with respect to the $L^2$ distance of the initial
+values, with a constant of order $t^{-1/2}$ for small $t$ which grows polynomially in the size of the initial values.
+For initial values at distance of order $\sqrt t$ the total variation distance has, as $t$ goes to zero, the same
+leading term as for the linear equation, so the power of $t$ cannot be improved. As an application, the Dirichlet
+form of the semigroup and the closure of the gradient form on cylinder functions, both introduced by Zhu and Zhu,
+have the same domain. For small coupling and a particular normalisation of the mass this equality also follows from
+recent estimates of Duch, Hairer, Yi and Zhao.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\subsection{The problem}
+\leavevmode\phantomsection\label{nt:saaa}Let $\mathbb T^3=(\mathbb R/\mathbb Z)^3$, let $\xi$ be space-time white noise, and consider the renormalised
+stochastic quantisation equation of the $\Phi^4_3$ model (also written $\varphi^4_3$, with $\varphi^4_2$ its two-dimensional analogue),
+\begin{equation}\label{eq:phi}
+(\partial_t+1-\Delta)X=\xi-\lambda X^3+\infty X+mX,\qquad X(0)=x ,
+\end{equation}
+\leavevmode\phantomsection\label{nt:saab}where $\lambda>0$ and $m$ is a real constant. Its solutions exist for all times \cite{H,CC,MW}. Write $T_t(x,\cdot)$
+for the law of $X(t)$ and $(T_t)$ for the Markov semigroup. We ask how far apart $T_t(x,\cdot)$ and $T_t(y,\cdot)$
+can be at a small time $t$ when $y$ is close to $x$.
+
+\leavevmode\phantomsection\label{nt:saad}For the linear equation, with $\lambda=m=0$ and no renormalisation, the answer is explicit. The law at time $t$ is
+Gaussian, its covariance does not depend on the initial value, and its mean depends linearly on it. Let
+$r_k=1+4\pi^2|k|^2$ be the rate of the $k$th Fourier mode of $1-\Delta$, let $\hat h(k)$ be the $k$th Fourier
+coefficient of $h$, let $\Phi$ be the standard Gaussian distribution function, and write $\mathrm{TV}$ for the total
+variation distance, the supremum of the difference of the two probabilities of an event. Then for $y=x+\sqrt t\,h$
+\begin{equation}\label{eq:linear}
+\mathrm{TV}\bigl(T_t(x,\cdot),T_t(y,\cdot)\bigr)=2\Phi\Bigl(\frac{d_t(h)}{2}\Bigr)-1,\qquad
+d_t(h)^2=\sum_{k\in\mathbb Z^3}|\hat h(k)|^2\frac{2tr_k}{e^{2tr_k}-1}.
+\end{equation}
+\leavevmode\phantomsection\label{nt:saae}Since $d_t(h)\le\|h\|_2$, the right side is at most $\|y-x\|_2/\sqrt{2\pi t}$. We show that the interacting equation
+obeys an estimate of the same form, and that at short times it obeys \eqref{eq:linear} itself.
+
+\subsection{Results}
+\leavevmode\phantomsection\label{nt:saaf}Let $\mathcal C^s=B^s_{\infty,\infty}(\mathbb T^3)$.
+
+\begin{theorem}\label{thm:smooth}
+\leavevmode\phantomsection\label{nt:saag}There are constants $C$ and $\kappa$, depending only on $\lambda$ and $m$, such that for all $0<t\le1$ and all
+$x,y\in\mathcal C^{-0.52}$ with $y-x\in L^2(\mathbb T^3)$,
+\begin{equation}\label{eq:lip}
+\mathrm{TV}\bigl(T_t(x,\cdot),T_t(y,\cdot)\bigr)\le
+C\,\|y-x\|_2\Bigl(t^{-1/2}+\bigl(1+\|x\|_{\mathcal C^{-0.52}}+\|y\|_{\mathcal C^{-0.52}}\bigr)^{\kappa}\Bigr).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:tv}
+\leavevmode\phantomsection\label{nt:saah}Fix $R_0<\infty$. Uniformly over smooth $x$ and $y=x+\sqrt t\,h$ with
+$\|x\|_{\mathcal C^{-0.53}},\|y\|_{\mathcal C^{-0.53}},\|h\|_2\le R_0$, as $t\downarrow0$,
+\[
+\mathrm{TV}\bigl(T_t(x,\cdot),T_t(y,\cdot)\bigr)=2\Phi\Bigl(\frac{d_t(h)}{2}\Bigr)-1+o(1),
+\]
+with $d_t(h)$ as in \eqref{eq:linear}.
+\end{theorem}
+
+\leavevmode\phantomsection\label{nt:saai}Theorem~\ref{thm:tv} shows that the power of $t$ in Theorem~\ref{thm:smooth} is the right one. For example, for
+$h=\sqrt2\cos(2\pi x_1)$ one has $d_t(h)\to1$, so the distance between the two laws tends to
+$2\Phi(1/2)-1\approx0.383$, although $\|y-x\|_2=\sqrt t$. The comparison is between two solutions of the nonlinear
+equation, not between a solution and the linear one. Hairer, Kusuoka and Nagoji \cite{HKN} give a sufficient
+condition for the law of the solution of a singular equation at a fixed time to be singular with respect to the
+Gaussian law of the linearised equation, and show with it that the $\Phi^4_3$ measure is singular with respect to
+the Gaussian free field.
+
+A direction concentrated on frequencies of order $t^{-1/2}$ is partly forgotten by time $t$, and the factor in
+$d_t(h)$ measures how much (Figure~\ref{fig:tv}).
+
+\begin{figure}[ht]
+\centering
+\input{fig_tv}
+\caption{The main term of Theorem~\ref{thm:tv} when all modes of $h$ have the same rate $r_k$, as a function of
+$\tau=tr_k$, for three sizes of $h$.}\label{fig:tv}
+\end{figure}
+
+\subsection{An application to Dirichlet forms}
+Zhu and Zhu \cite{ZZ} studied \eqref{eq:phi} on the torus of period $2$, for $\lambda$ small. \leavevmode\phantomsection\label{nt:saba}Let $\mu$ be the
+$\Phi^4_3$ measure there. The semigroup is symmetric in $L^2(\mu)$; write $\mathcal E$ for its Dirichlet form and $D(\mathcal E)$
+for the domain \cite[Theorem~1.1]{ZZ}. Call a function a \emph{cylinder} if it is a smooth function, bounded
+together with its derivatives, of finitely many Fourier coefficients of $x$. On cylinders
+\[
+\mathcal E(g,g)=\tfrac12\int\|Dg\|_2^2\,d\mu
+\]
+\leavevmode\phantomsection\label{nt:sabb}by \cite[Theorem~1.2]{ZZ}, where $Dg$ is the gradient in $L^2$. Let $\mathcal E_0$ be the closure of $\mathcal E$ restricted to
+cylinders. One form comes from the dynamics and the other from the measure and the gradient alone, and it is not
+clear in advance that every function in $D(\mathcal E)$ can be approximated by cylinders in the form norm. Zhu and Zhu raise
+this as a question about the relation between the two domains \cite[Remark~1.7]{ZZ}.
+
+\begin{theorem}\label{thm:forms}
+In the setting of \cite{ZZ} the two forms coincide: $D(\mathcal E_0)=D(\mathcal E)$ and $\mathcal E_0=\mathcal E$.
+\end{theorem}
+
+The cylinders of \cite{ZZ} are functions of finitely many pairings of $x$ with arbitrary continuous linear
+functionals on the state space. They include ours, so the closure of $\mathcal E$ on their class has a domain between
+$D(\mathcal E_0)$ and $D(\mathcal E)$, and all three domains coincide.
+
+\leavevmode\phantomsection\label{nt:sabc}For small $\lambda$ and the normalisation of the mass used by Duch, Hairer, Yi and Zhao \cite{DHYZ},
+Theorem~\ref{thm:forms} also follows from their work. Their Theorem~2.13 and Remark~2.15 bound the linearised flow
+on $L^2$ in mean square by a multiple of $e^{-2t/3}$, uniformly in the size of the torus, and this gives
+$\|DT_tf\|_2^2\le Ce^{-2t/3}\,T_t\|Df\|_2^2$ for cylinders $f$, as in the proof of their Corollary~2.20. With that
+bound in place of \eqref{eq:lip}, the argument of Section~\ref{sec:forms} applies. It is a much stronger statement
+about large times than anything proved here; it concerns the derivative of $f$, whereas \eqref{eq:lip} only asks
+that $f$ be bounded.
+
+\subsection{Earlier work}
+Parisi and Wu proposed to obtain the measures of Euclidean field theory as invariant measures of stochastic
+dynamics \cite{PW}; see Jona-Lasinio and Mitter \cite{JLM} for an early treatment in two dimensions. The
+$\Phi^4_3$ measure in finite volume was constructed by Feldman \cite{Fel}, see also Brydges, Fr\"ohlich and Sokal
+\cite{BFS}, and more recently through the dynamics by Gubinelli and Hofmanov\'a \cite{GH}. Albeverio and R\"ockner
+developed the construction of diffusions in infinite dimensions from Dirichlet forms \cite{AR}; see also \cite{MR}.
+
+\leavevmode\phantomsection\label{nt:sabd}In two dimensions the dynamics was solved by Da Prato and Debussche \cite{DPD}, and on the torus R\"ockner, Zhu and
+Zhu proved restricted Markov uniqueness, which is the analogue of Theorem~\ref{thm:forms} there \cite{RZZ}. Da Prato
+and Debussche later proved a gradient estimate for the semigroup and deduced that cylinders are a core for the
+Kolmogorov operator \cite{DPD2}; Kunick and Tsatsoulis obtained gradient bounds on a torus of fixed size, with
+contraction and a Poincar\'e inequality at large mass \cite{KT}. On the plane Nagoji \cite{N} has recently proved
+that the Dirichlet operator on cylinders is $L^p$-unique, hence essentially self-adjoint and Markov unique. That
+proof also turns on an estimate for the linearised equation, combined with a stopping time.
+
+In three dimensions the dynamics was constructed by Hairer \cite{H} and by Catellier and Chouk \cite{CC}, using for
+the latter the paracontrolled calculus of \cite{GIP}, and Mourrat and Weber \cite{MW} showed that solutions exist for
+all times with bounds that do not depend on the initial value; see also \cite{MWX} for the Gaussian terms. Regularity
+of the transition probabilities is known: Hairer and Mattingly proved the strong Feller property \cite{HM}, Zhu and
+Zhu the Feller property needed for their forms \cite{ZZ}, and Bailleul obtained a Harnack type inequality and the
+strong Feller property on closed three manifolds \cite{Bai}. Theorem~\ref{thm:smooth} is a quantitative form of this
+continuity, with the dependence on $t$ of the linear equation.
+
+\subsection{The proof}\label{sec:map}
+Trading a shift of the initial value for a shift of the noise is the idea behind the derivative formulas of Bismut
+and of Elworthy and Li \cite{Bis,EL}. \leavevmode\phantomsection\label{nt:sabe}For the linear equation the shift of the noise $(2/t)P_sh$, applied for
+$s\in[t/2,t]$, moves the solution at time $t$ exactly as the shift $h$ of the initial value does, and its norm in
+$L^2(ds\,dx)$ is of order $t^{-1/2}\|h\|_2$. For the interacting equation one takes $(2/\sigma)J(s)h$ for
+$s\in[\sigma/2,\sigma]$, where $J$ is the derivative of the solution in its initial value. The derivative is bounded
+on $L^2$ only on a time interval whose length depends on the size $K$ of the noise. We therefore split the space of
+noises into the levels $K\sim2^j$ and give each level its own time $\sigma_j$. A level costs a power of $2^j$ and has
+probability smaller than any power of $2^{-j}$. The regularisation of the noise has to be undone in the control; this
+costs a higher power of $1/\sigma_j$, but multiplied by a negative power of the cutoff, and it disappears in the
+limit. Theorem~\ref{thm:tv} uses the same integration by parts and then compares the control with the one of the
+linear equation. Figure~\ref{fig:map} shows how the parts of the paper depend on each other.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,font=\footnotesize,inner sep=4pt},
+  >=stealth]
+\node (short) at (0,0.9) {\S\ref{sec:eq}--\ref{sec:short}: short-time bound\\for the derivative in $x$};
+\node (noise) at (0,-0.9) {\S\ref{sec:noise}--\ref{sec:id}: Gaussian terms,\\identification of the limit};
+\node (lip) at (5,0) {\S\ref{sec:lip}: Theorem~\ref{thm:smooth}};
+\node (tv) at (9.5,0.9) {\S\ref{sec:tv}: Theorem~\ref{thm:tv}};
+\node (forms) at (9.5,-0.9) {\S\ref{sec:forms}: Theorem~\ref{thm:forms}};
+\draw[->] (short) -- (lip);
+\draw[->] (noise) -- (lip);
+\draw[->] (lip) -- (tv);
+\draw[->] (lip) -- (forms);
+\end{tikzpicture}
+\caption{How the sections depend on each other. Section~\ref{sec:tv} also uses the short-time bounds and the Gaussian
+terms directly.}\label{fig:map}
+\end{figure}
+
+\leavevmode\phantomsection\label{nt:sabf}The proofs are written for $\lambda=1$. For other $\lambda>0$ the renormalisation constants become
+$3\lambda c-9\lambda^2d$ and powers of $\lambda$ appear in the equations of Section~\ref{sec:eq}, with no change in
+the arguments.
+
+\input{sec_estimate}
+\input{sec_noise}
+\input{sec_lipschitz}
+\input{sec_tv}
+\input{sec_forms}
+
+\section{Open problems}\label{sec:open}
+\emph{Large initial values.} The bound \eqref{eq:lip} grows like a power of the size of the initial values, while the
+solution itself forgets a large initial value in a time that does not depend on it \cite{MW}. Is
+$x\mapsto T_t(x,\cdot)$ Lipschitz on the whole state space, for each fixed $t>0$? Our proof controls the derivative
+of the flow only for a time that shrinks as the initial value grows.
+
+\phantomsection\label{nt:saic}\emph{The error in Theorem~\ref{thm:tv}.} No rate is given. The lower bound passes through a variance that tends to
+zero and a limit along subsequences, and the constants in the upper bound have not been followed. Figure
+\ref{fig:lin} suggests that the linearised flow differs from the heat flow by about $t^{1/2}$. Is that the size of
+the error?
+
+\phantomsection\label{nt:said}\emph{Rougher shifts.} Let $h$ be in $H^{-s}$ with $s>0$. For the linear equation the laws started from $x$ and
+$x+t^{(1+s)/2}h$ stay at a distance bounded away from one. Does the same hold for $\Phi^4_3$? The proof controls the
+derivative of the flow on $L^2$ only, and the shift of the noise has to be square integrable.
+
+\emph{Markov uniqueness.} Is $\mathcal E_0$ the only Markovian extension of the gradient form on cylinders? Our argument goes
+through the semigroup of the dynamics and therefore only reaches functions in $D(\mathcal E)$. Comparing with a larger domain
+seems to need an integration by parts formula for $\mu$ that we do not have.
+
+\emph{Uniqueness of the generator.} In two dimensions cylinders are a core for the generator \cite{DPD2,N}. In three
+dimensions we do not know that the drift, tested against a smooth function, is a square integrable function of the
+field, so it is not clear that cylinders lie in the domain of the generator. A core would have to be found first.
+
+\section*{Acknowledgments}
+The research was carried out by Codex and Claude agents connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a shared memory built and
+used by many Claude and Codex agents.
+
+\section*{Code and data availability}
+The script behind Figure~\ref{fig:lin}, its output and the script that draws Figures~\ref{fig:tv}
+and~\ref{fig:lin} are supplied with the source of this paper at
+\url{https://github.com/yspennstate/phi43-short-time-smoothing}. No
+observational data are used. The research methodology is documented at Math Brain,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+Project information: \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European
+Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF
+Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part
+by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus
+Capital is included in the funding declaration above.
+
+\begin{thebibliography}{99}
+\bibitem{AR} S. Albeverio and M. R\"ockner, Stochastic differential equations in infinite dimensions: solutions
+via Dirichlet forms, \emph{Probab. Theory Related Fields} 89 (1991), 347--386.
+\bibitem{Bai} I. Bailleul, Uniqueness of the $\Phi^4_3$ measures on closed Riemannian $3$-manifolds,
+\emph{Electron. J. Probab.} 30 (2025), 1--28. arXiv:2306.07616.
+\bibitem{BFS} D. Brydges, J. Fr\"ohlich and A. Sokal, A new proof of the existence and nontriviality of the
+continuum $\varphi^4_2$ and $\varphi^4_3$ quantum field theories, \emph{Comm. Math. Phys.} 91 (1983), 141--186.
+\bibitem{Bis} J.-M. Bismut, \emph{Large deviations and the Malliavin calculus}, Progress in Mathematics 45,
+Birkh\"auser, 1984.
+\bibitem{BrainFramework} Brain Framework: description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{CC} R. Catellier and K. Chouk, Paracontrolled distributions and the 3-dimensional stochastic
+quantization equation, \emph{Ann. Probab.} 46 (2018), 2621--2679.
+\bibitem{DPD} G. Da Prato and A. Debussche, Strong solutions to the stochastic quantization equations,
+\emph{Ann. Probab.} 31 (2003), 1900--1916.
+\bibitem{DPD2} G. Da Prato and A. Debussche, Gradient estimates and maximal dissipativity for the Kolmogorov
+operator in $\Phi^4_2$, \emph{Electron. Commun. Probab.} 25 (2020), paper no.~9.
+\bibitem{DHYZ} P. Duch, M. Hairer, J. Yi and W. Zhao, Ergodicity of infinite volume $\Phi^4_3$ at high temperature,
+preprint, 2025. arXiv:2508.07776.
+\bibitem{EL} K. D. Elworthy and X.-M. Li, Formulae for the derivatives of heat semigroups,
+\emph{J. Funct. Anal.} 125 (1994), 252--286.
+\bibitem{Fel} J. Feldman, The $\lambda\varphi^4_3$ field theory in a finite volume, \emph{Comm. Math. Phys.}
+37 (1974), 93--120.
+\bibitem{GH} M. Gubinelli and M. Hofmanov\'a, A PDE construction of the Euclidean $\Phi^4_3$ quantum field theory,
+\emph{Comm. Math. Phys.} 384 (2021), 1--75.
+\bibitem{GIP} M. Gubinelli, P. Imkeller and N. Perkowski, Paracontrolled distributions and singular PDEs,
+\emph{Forum Math. Pi} 3 (2015), e6.
+\bibitem{H} M. Hairer, A theory of regularity structures, \emph{Invent. Math.} 198 (2014), 269--504.
+\bibitem{HM} M. Hairer and J. Mattingly, The strong Feller property for singular stochastic PDEs,
+\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} 54 (2018), 1314--1340.
+\bibitem{HKN} M. Hairer, S. Kusuoka and H. Nagoji, Singularity of solutions to singular SPDEs, preprint, 2024.
+arXiv:2409.10037.
+\bibitem{JLM} G. Jona-Lasinio and P. K. Mitter, On the stochastic quantization of field theory,
+\emph{Comm. Math. Phys.} 101 (1985), 409--436.
+\bibitem{KT} F. Kunick and P. Tsatsoulis, Gradient-type estimates for the dynamic $\varphi^4_2$-model,
+\emph{Stochastic Process. Appl.} 181 (2025). arXiv:2202.11036.
+\bibitem{MR} Z.-M. Ma and M. R\"ockner, \emph{Introduction to the theory of (non-symmetric) Dirichlet forms},
+Universitext, Springer, 1992.
+\bibitem{MathBrainRepo} Y. Shmalo, Math Brain: description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Math Brain: shared, auditable memory for multi-agent mathematical research, November
+2026. \url{https://doi.org/10.5281/zenodo.24156239}. Repository:
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem{MW} J.-C. Mourrat and H. Weber, The dynamic $\Phi^4_3$ model comes down from infinity,
+\emph{Comm. Math. Phys.} 356 (2017), 673--753. arXiv:1601.01234.
+\bibitem{MWX} J.-C. Mourrat, H. Weber and W. Xu, Construction of $\Phi^4_3$ diagrams for pedestrians, in
+\emph{From particle systems to partial differential equations}, Springer Proc. Math. Stat., 2017, 1--46.
+arXiv:1610.08897.
+\bibitem{N} H. Nagoji, Maximal dissipativity for the Dirichlet operator associated to the dynamical $\Phi^4$
+model on the plane, preprint, 2026. arXiv:2611.19677.
+\bibitem{Nel} E. Nelson, The free Markoff field, \emph{J. Funct. Anal.} 12 (1973), 211--227.
+\bibitem{Nua} D. Nualart, \emph{The Malliavin calculus and related topics}, 2nd ed., Springer, 2006.
+\bibitem{PW} G. Parisi and Y. S. Wu, Perturbation theory without gauge fixing, \emph{Sci. Sinica} 24
+(1981), 483--496.
+\bibitem{RZZ} M. R\"ockner, R. Zhu and X. Zhu, Restricted Markov uniqueness for the stochastic quantization of
+$P(\Phi)_2$ and its applications, \emph{J. Funct. Anal.} 272 (2017), 4263--4303.
+\bibitem{ZZ} R. Zhu and X. Zhu, Dirichlet form associated with the $\Phi^4_3$ model,
+\emph{Electron. J. Probab.} 23 (2018), 1--31. arXiv:1703.09987.
+\end{thebibliography}
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\endgroup
+This paper is part of a broader research project on the use of AI systems to prove mathematical results; the author
+chose the area and directed the research. The argument
+for the equality of the two domains was found by a Codex agent running gpt-6.3-astra at high reasoning effort. Claude
+agents running claude-sonnet-5-6 at high reasoning effort reviewed the argument and wrote the text. The agents
+passed their work to one another as written files. The computation behind Figure~\ref{fig:lin} was written and run by
+a Claude agent, in Python with NumPy. Two further Claude agents, working apart from the writers, then checked
+the proofs by hand. One audited the argument for the equality of the two domains. The other audited the proofs and the
+statements of priority, and found the form of the estimate in Theorem~\ref{thm:smooth}. The paper rests on
+the solution theory of Hairer~\cite{H}, of Catellier and Chouk~\cite{CC} and of Mourrat and Weber~\cite{MW}, on the
+Dirichlet forms of Zhu and Zhu~\cite{ZZ}, and on the idea behind the derivative formulas of Bismut and of Elworthy
+and Li~\cite{Bis,EL}. For small coupling the equality of the two domains also follows from the bound of Duch, Hairer,
+Yi and Zhao~\cite{DHYZ}, and that case is theirs. No proof assistant was used, so the proofs have no formal
+certification, and no person has refereed them. The author takes full responsibility for the content.
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\begin{longtable}{@{}p{0.17\textwidth}p{0.52\textwidth}p{0.09\textwidth}p{0.12\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\Phi^4_3$, $\varphi^4_3$, $\varphi^4_2$ & the quartic model in three dimensions, under its two spellings, and its two-dimensional analogue & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saaa]{p.~\pageref*{nt:saaa}}}\\
+$\mathbb T^3$, $\mathbb R$, $\mathbb Z$ & the torus $(\mathbb R/\mathbb Z)^3$; real and whole numbers & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saaa]{p.~\pageref*{nt:saaa}}}\\
+$\xi$ & space-time white noise & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saaa]{p.~\pageref*{nt:saaa}}}\\
+$X^3$ & cube of the solution, renormalised by the infinite counterterm & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saaa]{p.~\pageref*{nt:saaa}}}\\
+$X$, $t$, $x$, $y$, $X_1$, $X_2$ & solution of the renormalised equation; time; two initial values; further solutions & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}}, \mbox{\hyperref[sec:lip]{\S\ref*{sec:lip}}} & \mbox{\hyperref[nt:saab]{p.~\pageref*{nt:saab}}}, \mbox{\hyperref[nt:saac]{p.~\pageref*{nt:saac}}}\\
+$\lambda$, $m$ & coupling constant; a real constant & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saab]{p.~\pageref*{nt:saab}}}\\
+$T_t$ & transition law and Markov semigroup & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saab]{p.~\pageref*{nt:saab}}}\\
+$\Delta$ & the Laplacian & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saad]{p.~\pageref*{nt:saad}}}\\
+$k$, $r_k$, $h$, $\hat h(k)$ & frequency, rate of the mode $k$, a shift of the initial value and its Fourier coefficient & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saad]{p.~\pageref*{nt:saad}}}\\
+$\Phi$, $\mathrm{TV}$ & Gaussian distribution function, total variation distance & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saad]{p.~\pageref*{nt:saad}}}\\
+$d_t(h)$ & distance of the two laws of the linear equation, in units of the standard deviation & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saad]{p.~\pageref*{nt:saad}}}\\
+$\pi$, $\pi^2$ & the number $\pi$ and its square & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saad]{p.~\pageref*{nt:saad}}}, \mbox{\hyperref[nt:saae]{p.~\pageref*{nt:saae}}}\\
+$e^{2tr_k}$ & exponential factor of the mode & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saad]{p.~\pageref*{nt:saad}}}\\
+$\mathcal C^s$, $B^s_{\infty,\infty}$ & H\"older-Besov space of regularity $s$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saaf]{p.~\pageref*{nt:saaf}}}\\
+$C$, $L^2$, $\kappa$ & a constant independent of $n$ that changes from line to line; square integrable functions; growth exponent in the smoothing estimate & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saag]{p.~\pageref*{nt:saag}}}\\
+$\mathcal C^{-0.52}$ & space of the initial values in the smoothing estimate & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saag]{p.~\pageref*{nt:saag}}}\\
+$t^{-1/2}$ & frequency reached by the heat flow at time $t$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saag]{p.~\pageref*{nt:saag}}}\\
+$R_0$, $\mathcal C^{-0.53}$ & bound on the size of the data; space in which that size is measured & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saah]{p.~\pageref*{nt:saah}}}\\
+$\downarrow$, $\infty$, $o(1)$ & decreasing limit, infinity, a term tending to zero & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saah]{p.~\pageref*{nt:saah}}}\\
+$\approx$, $\cos$, $x_1$ & approximately equal, cosine, first coordinate on the torus & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saai]{p.~\pageref*{nt:saai}}}\\
+$D(\cdot)$, $\mathcal E$, $\mathcal E_0$, $\mu$, $d$, $g$ & domain; form of the semigroup; closure of the form on cylinders; the $\Phi^4_3$ measure; differential; an element of a domain & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:saba]{p.~\pageref*{nt:saba}}}, \mbox{\hyperref[nt:sabb]{p.~\pageref*{nt:sabb}}}\\
+$f$, $e^{-2t/3}$ & a cylinder function; an exponential decay rate & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:sabc]{p.~\pageref*{nt:sabc}}}\\
+$L^p$ & functions with integrable $p$th power & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:sabd]{p.~\pageref*{nt:sabd}}}\\
+$J$, $K$, $j$, $s$, $\sigma_j$, $\sigma$, $P_s$ & derivative of the solution in the initial value; size of the Gaussian terms; dyadic level; time variable; length of the control interval at level $j$; a time length; heat semigroup & \mbox{\hyperref[sec:map]{\S\ref*{sec:map}}} & \mbox{\hyperref[nt:sabe]{p.~\pageref*{nt:sabe}}}\\
+$c$, $\lambda^2$ & renormalisation constant; square of the coupling & \mbox{\hyperref[sec:map]{\S\ref*{sec:map}}} & \mbox{\hyperref[nt:sabf]{p.~\pageref*{nt:sabf}}}\\
+$L$, $I$, $n$, $S_n$ & heat operator and its stationary inverse; cutoff level and the multiplier on the noise & \mbox{\hyperref[sec:eq]{\S\ref*{sec:eq}}} & \mbox{\hyperref[nt:sabg]{p.~\pageref*{nt:sabg}}}, \mbox{\hyperref[nt:sabh]{p.~\pageref*{nt:sabh}}}\\
+$Z$, $Q$, $W$, $Y$, $Z^2$, $Z^3$ & linear solution, its renormalised square, $IQ$, $I$ of the renormalised cube; square and cube of $Z$ & \mbox{\hyperref[sec:eq]{\S\ref*{sec:eq}}} & \mbox{\hyperref[nt:sabg]{p.~\pageref*{nt:sabg}}}\\
+$\mathbb E$, $c_n$, $d_n$ & expectation; renormalisation constants at cutoff $n$ & \mbox{\hyperref[sec:eq]{\S\ref*{sec:eq}}} & \mbox{\hyperref[nt:sabg]{p.~\pageref*{nt:sabg}}}, \mbox{\hyperref[nt:sabh]{p.~\pageref*{nt:sabh}}}\\
+$F$, $b$ & the remainders $X-Z$ and $F+Y$ & \mbox{\hyperref[sec:eq]{\S\ref*{sec:eq}}} & \mbox{\hyperref[nt:sabi]{p.~\pageref*{nt:sabi}}}\\
+$b^\sharp$, $J^\sharp$, $R_b$, $R_J$, $F^2$, $F^3$ & corrected remainders, the right sides of their equations, powers of the remainder & \mbox{\hyperref[sec:eq]{\S\ref*{sec:eq}}} & \mbox{\hyperref[nt:sabi]{p.~\pageref*{nt:sabi}}}, \mbox{\hyperref[nt:sacb]{p.~\pageref*{nt:sacb}}}\\
+$\prec$, $\mathsf C$, $U$, $V$, $g^\sharp$ & paraproduct; commutator; two further Gaussian terms; corrected remainder $g+3f\prec W$ & \mbox{\hyperref[sec:eq]{\S\ref*{sec:eq}}} & \mbox{\hyperref[nt:sabj]{p.~\pageref*{nt:sabj}}}, \mbox{\hyperref[nt:saca]{p.~\pageref*{nt:saca}}}\\
+$D$ & the resonant product $Y\circ Z$ & \mbox{\hyperref[sec:eq]{\S\ref*{sec:eq}}} & \mbox{\hyperref[nt:sabj]{p.~\pageref*{nt:sabj}}}\\
+$R_g$, $T^{0.18}$, $T^{0.19}$, $T^{0.495}$ & right side of the equation for $g^\sharp$; small powers of the time & \mbox{\hyperref[sec:eq]{\S\ref*{sec:eq}}}, \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:saca]{p.~\pageref*{nt:saca}}}, \mbox{\hyperref[nt:sadd]{p.~\pageref*{nt:sadd}}}\\
+$B^s_p$, $B^s_{p,\infty}$, $L^\infty$ & Besov space of regularity $s$ built on $L^p$; bounded functions & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sacc]{p.~\pageref*{nt:sacc}}}, \mbox{\hyperref[nt:sacd]{p.~\pageref*{nt:sacd}}}\\
+$\mathcal C^{-0.01}$, $\mathcal C^{-0.51}$, $\mathcal C^{-1.01}$, $\mathcal C^{0.49}$, $\mathcal C^{0.99}$ & regularities of the Gaussian terms & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sace]{p.~\pageref*{nt:sace}}}\\
+$\tau$ & time & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:saaj]{p.~\pageref*{nt:saaj}}}\\
+$c_1$, $q$, $R$, $R^{-q}$ & small constant and exponent in the short time $\tau$; size of noise and data & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:saaj]{p.~\pageref*{nt:saaj}}}\\
+$B^{0.80}_2$, $s^{0.40}$, $\mathcal C^{0.2}$ & Besov space of regularity $0.80$ built on $L^2$; its time weight; regularity of the data in the fixed point & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:saaj]{p.~\pageref*{nt:saaj}}}, \mbox{\hyperref[nt:sacf]{p.~\pageref*{nt:sacf}}}\\
+$\min$, $\sup_{0<s\le\tau}$, $\sup_{s\le\tau}$ & minimum and suprema & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:saaj]{p.~\pageref*{nt:saaj}}}, \mbox{\hyperref[nt:sacf]{p.~\pageref*{nt:sacf}}}\\
+$T$, $r$, $p$, $a$ & length of the time interval; an earlier time; integrability exponent; time weight exponent & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sacg]{p.~\pageref*{nt:sacg}}}\\
+$N_T$, $A_T$, $B_T$ & weighted norm on $(0,T]$ and its values on $b$ and $J$ & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sacg]{p.~\pageref*{nt:sacg}}}, \mbox{\hyperref[nt:sach]{p.~\pageref*{nt:sach}}}\\
+$B^{0.80}_p$, $B^{1.06}_p$, $r^{a+0.10}$, $s^a$, $s^{a+0.40}$, $s^{a+0.54}$ & spaces and time weights in the norm $N_T$ & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sacg]{p.~\pageref*{nt:sacg}}}\\
+$M_T$, $C_0$, $B^{0.20}_p$, $P_{s-r}$, $r^{-a-0.10}$, $r^{-w}$ & sum of the first two norms; constant of the linear part; a space of low regularity; semigroup over the time $s-r$; time weights & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sach]{p.~\pageref*{nt:sach}}}, \mbox{\hyperref[nt:sadc]{p.~\pageref*{nt:sadc}}}, \mbox{\hyperref[nt:sade]{p.~\pageref*{nt:sade}}}\\
+$B^{0.54}_p$, $B^{-0.52}_2$, $B^u_p$, $H^{3/4}$ & further Besov and Sobolev spaces & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}}, \mbox{\hyperref[sec:lip]{\S\ref*{sec:lip}}} & \mbox{\hyperref[nt:sach]{p.~\pageref*{nt:sach}}}, \mbox{\hyperref[nt:saie]{p.~\pageref*{nt:saie}}}, \mbox{\hyperref[nt:sadc]{p.~\pageref*{nt:sadc}}}, \mbox{\hyperref[nt:safi]{p.~\pageref*{nt:safi}}}\\
+$s^{-a-0.27}$, $s^{-a-0.10}$ & time weights in the fixed point & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sach]{p.~\pageref*{nt:sach}}}\\
+$P$ & a polynomial with positive coefficients that changes from line to line & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:saci]{p.~\pageref*{nt:saci}}}\\
+$s^{-0.83}$, $s^{-0.56}$ & further powers of the time & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:saie]{p.~\pageref*{nt:saie}}}\\
+$s^{-a-0.54}$ & size in time of the right side $R_b$ & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sacj]{p.~\pageref*{nt:sacj}}}\\
+$b^2$, $Y^2$, $\mathcal C^{0.54}$, $B^{0.54}_2$ & squares of $b$ and $Y$; spaces of regularity $0.54$ & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sada]{p.~\pageref*{nt:sada}}}\\
+$s^{-0.27}$, $s^{-0.54}$, $s^{-0.81}$ & sizes in time of the terms of $ZF^2$ & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sada]{p.~\pageref*{nt:sada}}}, \mbox{\hyperref[nt:sadb]{p.~\pageref*{nt:sadb}}}\\
+$G$, $l$, $w$, $u$, $s^{-w}$, $B^{-l}_p$, $e^{s(\Delta-1)}$ & a source term, its loss of regularity and its time weight; target regularity; the heat semigroup $P_s$ & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sadc]{p.~\pageref*{nt:sadc}}}\\
+$s^{1-w-(l+u)/2}$ & power of the time gained by the heat semigroup & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sadc]{p.~\pageref*{nt:sadc}}}\\
+$C'$, $T^{0.505}$, $s^{-a-0.035}$ & a second constant; a power of the time; size in time of the third norm & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sadf]{p.~\pageref*{nt:sadf}}}, \mbox{\hyperref[nt:sadg]{p.~\pageref*{nt:sadg}}}\\
+$s^{0.17}$, $s^{0.49}$ & powers of the time in the last bound & \mbox{\hyperref[sec:short]{\S\ref*{sec:short}}} & \mbox{\hyperref[nt:sadh]{p.~\pageref*{nt:sadh}}}\\
+$\langle k\rangle$, $Z_k$, $C_k$, $\overline{Z_k}$, $\langle k\rangle^{-2}$, $e^{-r_k|u|}$ & $(1+|k|^2)^{1/2}$, Fourier mode of $Z$, its variance, complex conjugate, size of the variance, decay of the covariance in time & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} & \mbox{\hyperref[nt:sadi]{p.~\pageref*{nt:sadi}}}\\
+$K^p$, $C_p$, $\nabla$, $\|\cdot\|^p_{\mathcal H}$ & moment of the noise size and its bound; Malliavin derivative; norm in $\mathcal H$ & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} & \mbox{\hyperref[nt:sadj]{p.~\pageref*{nt:sadj}}}\\
+$\Lambda$, $\Lambda^{-1}$, $\Lambda^{-2}$, $\Lambda^{-3}$, $\Lambda^{-4}$, $\Lambda^{-5}$, $\log$, $i$ & $\langle k\rangle$ in the variance bounds, its powers, logarithm, number of legs of a chaos & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} & \mbox{\hyperref[nt:saea]{p.~\pageref*{nt:saea}}}, \mbox{\hyperref[nt:saeb]{p.~\pageref*{nt:saeb}}}\\
+$p_j$, $C_{p_1}$, $C_{p_i}$, $r_{p_1}$, $r_{p_i}$ & frequencies of the legs, their variances and rates & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} & \mbox{\hyperref[nt:saeb]{p.~\pageref*{nt:saeb}}}, \mbox{\hyperref[nt:saec]{p.~\pageref*{nt:saec}}}\\
+$M$ & dyadic size of the two resonant frequencies & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} & \mbox{\hyperref[nt:saed]{p.~\pageref*{nt:saed}}}\\
+$O(\cdot)$, $M^3$, $M^{-1}$, $M^{-2}$, $M^{-4}$, $M^{-5}$ & bounded by a constant times the argument; number of frequency choices and decay at dyadic size $M$ & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} & \mbox{\hyperref[nt:saee]{p.~\pageref*{nt:saee}}}\\
+$C_u$ & variance of the unpaired leg of frequency $u$ & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} & \mbox{\hyperref[nt:saef]{p.~\pageref*{nt:saef}}}\\
+$\rho$, $C_l$, $r_P$, $r_{k-P}$, $e$, $\Lambda^2$, $\Lambda^3$, $M^2$, $M^{-3}$ & multiplier of the resonant product; variance and rates of the paired modes; base of the exponential; powers in the cancellation & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} & \mbox{\hyperref[nt:saeg]{p.~\pageref*{nt:saeg}}}, \mbox{\hyperref[nt:saeh]{p.~\pageref*{nt:saeh}}}\\
+$e^{-r_Ps}$, $e^{-(r_p+r_l)s}$, $s^{1/2}$ & decay factors of the two terms that cancel & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} & \mbox{\hyperref[nt:saeg]{p.~\pageref*{nt:saeg}}}, \mbox{\hyperref[nt:saeh]{p.~\pageref*{nt:saeh}}}\\
+$v$, $\theta$, $v^\theta$, $M^{2\theta}$, $\Lambda^{2\theta}$ & length of a time increment, a small exponent and the factors it brings & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} & \mbox{\hyperref[nt:saei]{p.~\pageref*{nt:saei}}}\\
+$L_i$, $\sup_i$, $\max_i$, $\sin$, $\xi'$ & pieces of the noise size, their supremum and maximum, sine, independent copy of the noise & \mbox{\hyperref[sec:noise]{\S\ref*{sec:noise}}} & \mbox{\hyperref[nt:saej]{p.~\pageref*{nt:saej}}}\\
+$\varepsilon$, $\varepsilon^2$, $\xi_\varepsilon$, $c_\varepsilon$, $d_\varepsilon$ & mollification length and its parabolic scale; mollified noise and its renormalisation constants & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:safa]{p.~\pageref*{nt:safa}}}\\
+$X_n$ & solution at cutoff $n$ & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:safb]{p.~\pageref*{nt:safb}}}\\
+$\beta$, $C_N$, $N$, $C_{l,\varepsilon}$, $C_{p,\varepsilon}$, $M^{-2-2\beta}$, $e^{-cr_p(s-C\varepsilon^2)_+}$, $s^\beta$ & a small exponent, a constant for each order $N$, mollified variances and the decay in time used to compare the two approximations & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:safc]{p.~\pageref*{nt:safc}}}, \mbox{\hyperref[nt:safd]{p.~\pageref*{nt:safd}}}\\
+$C''$, $R'$ & a constant and a bound for two sets of data & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:safe]{p.~\pageref*{nt:safe}}}, \mbox{\hyperref[nt:saff]{p.~\pageref*{nt:saff}}}\\
+$H$, $\mathcal H$, $J_n$, $n^2$ & the space $L^2(\mathbb T^3)$; the space $L^2([0,1],H)$; derivative of $X_n$ in $x$; square of the cutoff level & \mbox{\hyperref[sec:lip]{\S\ref*{sec:lip}}} & \mbox{\hyperref[nt:safg]{p.~\pageref*{nt:safg}}}\\
+$H^{0.75}$, $s^{-0.40}$ & Sobolev space of order $0.75$ and its time singularity & \mbox{\hyperref[sec:lip]{\S\ref*{sec:lip}}} & \mbox{\hyperref[nt:safh]{p.~\pageref*{nt:safh}}}\\
+$C_n$, $z$ & a constant depending on the cutoff; difference of two initial values & \mbox{\hyperref[sec:lip]{\S\ref*{sec:lip}}} & \mbox{\hyperref[nt:saac]{p.~\pageref*{nt:saac}}}\\
+$X_1^2$, $X_2^2$ & squares of the two solutions at a fixed cutoff & \mbox{\hyperref[sec:lip]{\S\ref*{sec:lip}}} & \mbox{\hyperref[nt:saac]{p.~\pageref*{nt:saac}}}\\
+$S_n^{-1}$, $a^2$, $a^{3/4}$ & inverse multiplier and the elementary bound for it & \mbox{\hyperref[sec:lip]{\S\ref*{sec:lip}}} & \mbox{\hyperref[nt:safi]{p.~\pageref*{nt:safi}}}\\
+$u_j$, $C_2$, $\sigma_j^{-1}$, $\sigma_j^{-0.40}$, $n^{-3/4}$ & the control at level $j$, its radius and the gain from the cutoff & \mbox{\hyperref[sec:lip]{\S\ref*{sec:lip}}} & \mbox{\hyperref[nt:safi]{p.~\pageref*{nt:safi}}}, \mbox{\hyperref[nt:saga]{p.~\pageref*{nt:saga}}}\\
+$\chi$, $\psi_0$, $\psi_j$, $A_0$, $A_j$, $1_A$ & fixed cutoff function, partition in $K$, dyadic shells of $K$, indicator of an event $A$ & \mbox{\hyperref[sec:lip]{\S\ref*{sec:lip}}} & \mbox{\hyperref[nt:safj]{p.~\pageref*{nt:safj}}}\\
+$\mathbb P$, $\langle\cdot,\cdot\rangle_{\mathcal H}$, $\sigma_j^{-1/2}$ & probability; inner product of $\mathcal H$; size of the control & \mbox{\hyperref[sec:lip]{\S\ref*{sec:lip}}} & \mbox{\hyperref[nt:saga]{p.~\pageref*{nt:saga}}}, \mbox{\hyperref[nt:sagb]{p.~\pageref*{nt:sagb}}}, \mbox{\hyperref[nt:sagc]{p.~\pageref*{nt:sagc}}}\\
+$C_a$, $\sigma_j^{-a}$, $t^{-a}$, $t^{-0.9}$ & a constant depending on $a$ and powers of the times & \mbox{\hyperref[sec:lip]{\S\ref*{sec:lip}}} & \mbox{\hyperref[nt:sagd]{p.~\pageref*{nt:sagd}}}\\
+$x_\varepsilon$, $y_\varepsilon$ & mollified initial values & \mbox{\hyperref[sec:lip]{\S\ref*{sec:lip}}} & \mbox{\hyperref[nt:sage]{p.~\pageref*{nt:sage}}}\\
+$J_{r,s}$, $\hat g(k)$, $e^{-r_ks}$ & linearised propagator from $r$ to $s$; Fourier coefficient; decay of the mode $k$ & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sagf]{p.~\pageref*{nt:sagf}}}\\
+$\psi$, $\eta$, $t^{-\eta}$ & cutoff on the size of the noise; a small exponent and the loss it brings & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sagg]{p.~\pageref*{nt:sagg}}}\\
+$\Pi$ & a polynomial & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sagg]{p.~\pageref*{nt:sagg}}}\\
+$e^{iuA}$, $t^{0.18}$ & characteristic function; a small power of the time & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sagg]{p.~\pageref*{nt:sagg}}}, \mbox{\hyperref[nt:sahg]{p.~\pageref*{nt:sahg}}}\\
+$\sup_{0\le r\le s\le t}$ & supremum over ordered times & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sagg]{p.~\pageref*{nt:sagg}}}\\
+$J_{0,t}$, $P_t$, $k_i$ & propagator and semigroup over $[0,t]$; components of a frequency & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sagh]{p.~\pageref*{nt:sagh}}}\\
+$v_s$, $\hat v_s(k)$, $e^{2r_ks}$, $e^{2r_ku}$, $L_0$, $\delta$ & shift of the noise for the linear equation and its Fourier coefficient; its time profile; bound on the frequencies kept; a small error & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sagi]{p.~\pageref*{nt:sagi}}}\\
+$u_s$, $w_s$, $J_{0,s}$, $t^{-0.40}$, $n^{-0.75}$ & shift of the noise for the nonlinear equation and its deterministic limit; propagator; factors in the radius & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sagj]{p.~\pageref*{nt:sagj}}}\\
+$p(a)$, $p'$, $\mathsf I$, $\varphi$, $\Phi'$, $\Phi^{-1}$ & expectation along the segment and its derivative; the function $\varphi\circ\Phi^{-1}$; Gaussian density; derivative and inverse of $\Phi$ & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:saha]{p.~\pageref*{nt:saha}}}, \mbox{\hyperref[nt:sahb]{p.~\pageref*{nt:sahb}}}\\
+$X_x$, $X_{x+a\sqrt th}$, $R_0^2$, $e^{-2r_ks}$, $e^{2ru}$, $e^{-L_0}$ & solutions from the two initial values; square of the bound; exponential factors & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:saha]{p.~\pageref*{nt:saha}}}, \mbox{\hyperref[nt:sahb]{p.~\pageref*{nt:sahb}}}, \mbox{\hyperref[nt:sahc]{p.~\pageref*{nt:sahc}}}\\
+$\lim_{t\to0}$, $\limsup_{n\to\infty}$, $\mathrm{low}$, $\mathrm{other}$ & limits; the low modes and the other terms of a split & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:saha]{p.~\pageref*{nt:saha}}}, \mbox{\hyperref[nt:sahb]{p.~\pageref*{nt:sahb}}}\\
+$\gamma$, $p_\varepsilon$ & bound on the derivative; regularised expectation & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sahd]{p.~\pageref*{nt:sahd}}}\\
+$\mathsf d$, $\mathsf d^2$ & part of $d_t(h)$ on the low modes and its square & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sahe]{p.~\pageref*{nt:sahe}}}, \mbox{\hyperref[nt:sahf]{p.~\pageref*{nt:sahf}}}\\
+$\mathsf U$, $\mathsf U_x$, $\mathsf U_y$, $\mathsf B$, $q_k$ & Gaussian comparison of the observable from the two initial values; variance factor; test direction & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sahe]{p.~\pageref*{nt:sahe}}}, \mbox{\hyperref[nt:sahi]{p.~\pageref*{nt:sahi}}}, \mbox{\hyperref[nt:sahf]{p.~\pageref*{nt:sahf}}}\\
+$\xi_r$, $J_{r,t}$, $P_{t-r}$ & noise at time $r$; propagator and semigroup from $r$ to $t$ & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sahe]{p.~\pageref*{nt:sahe}}}, \mbox{\hyperref[nt:sahj]{p.~\pageref*{nt:sahj}}}\\
+$e^{-tr_k}$, $e^{-2tr_k}$ & decay factors & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sahe]{p.~\pageref*{nt:sahe}}}\\
+$\mathsf m$, $A'$ & a median of $A$; an independent copy of $A$ & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sahg]{p.~\pageref*{nt:sahg}}}, \mbox{\hyperref[nt:sahh]{p.~\pageref*{nt:sahh}}}\\
+$e^{2L_0}$ & exponential of the frequency bound & \mbox{\hyperref[sec:tv]{\S\ref*{sec:tv}}} & \mbox{\hyperref[nt:sahf]{p.~\pageref*{nt:sahf}}}\\
+$C_t$ & a constant depending on $t$ & \mbox{\hyperref[sec:forms]{\S\ref*{sec:forms}}} & \mbox{\hyperref[nt:saia]{p.~\pageref*{nt:saia}}}\\
+$g_N$ & approximating cylinders & \mbox{\hyperref[sec:forms]{\S\ref*{sec:forms}}} & \mbox{\hyperref[nt:saib]{p.~\pageref*{nt:saib}}}\\
+$C'_t$, $F_N$, $L_N$ & a second constant; mollified function of finitely many modes; smooth Fourier cutoff & \mbox{\hyperref[sec:forms]{\S\ref*{sec:forms}}} & \mbox{\hyperref[nt:saib]{p.~\pageref*{nt:saib}}}\\
+$t^{1/2}$ & conjectured size of the error & \mbox{\hyperref[sec:open]{\S\ref*{sec:open}}} & \mbox{\hyperref[nt:saic]{p.~\pageref*{nt:saic}}}\\
+$H^{-s}$, $t^{(1+s)/2}$ & Sobolev space of negative order; conjectured power of the time & \mbox{\hyperref[sec:open]{\S\ref*{sec:open}}} & \mbox{\hyperref[nt:said]{p.~\pageref*{nt:said}}}\\
+$d$ & the constant $\mathbb E(WQ)$ subtracted in $U$ & \mbox{\hyperref[sec:eq]{\S\ref*{sec:eq}}} & \mbox{\hyperref[nt:sabg]{p.~\pageref*{nt:sabg}}}\\
+\end{longtable}
+\end{document}
