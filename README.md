@@ -10,7 +10,7 @@ equation, so the power of t cannot be improved. As an application, the Dirichlet
 of the gradient form on cylinder functions, both introduced by Zhu and Zhu, have the same domain. For small coupling and
 a particular normalisation of the mass this equality also follows from recent estimates of Duch, Hairer, Yi and Zhao.
 
-The paper is `main.pdf`. Archived copy: https://doi.org/10.5281/zenodo.25694222
+The paper is [`main.pdf`](main.pdf). Archived copy: https://doi.org/10.5281/zenodo.25694222
 
 ## Building the paper
 
